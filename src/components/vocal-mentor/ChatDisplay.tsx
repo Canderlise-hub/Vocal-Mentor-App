@@ -20,11 +20,11 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
   return (
     <div className="flex items-start gap-4">
       <Avatar className="border">
-        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="singer portrait" alt="SPB" />
-        <AvatarFallback>SPB</AvatarFallback>
+        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="teacher angry" alt="Teacher" />
+        <AvatarFallback>T</AvatarFallback>
       </Avatar>
       <div className="flex-1">
-        <p className="font-bold mb-2">SPB's Feedback</p>
+        <p className="font-bold mb-2">Teacher's Feedback</p>
         <div className="prose prose-invert text-foreground max-w-none space-y-4">
           <p>{message.content}</p>
           {(message.strengths || message.weaknesses) && (
@@ -72,12 +72,12 @@ function LoadingMessage() {
     return (
         <div className="flex items-start gap-4">
             <Avatar className="border">
-                <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="singer portrait" alt="SPB" />
-                <AvatarFallback>SPB</AvatarFallback>
+                <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="teacher angry" alt="Teacher" />
+                <AvatarFallback>T</AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-2 text-muted-foreground pt-2">
                 <Loader2 className="h-5 w-5 animate-spin" />
-                <span>Analyzing your performance...</span>
+                <span>Let's get this over with...</span>
             </div>
         </div>
     )

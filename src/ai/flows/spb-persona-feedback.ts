@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview An AI flow that provides feedback on a user's singing, impersonating S. P. Balasubrahmanyam.
+ * @fileOverview An AI flow that provides feedback on a user's singing, impersonating a strict music teacher.
  *
  * - spbPersonaFeedback - A function that handles the feedback process.
  * - SpbPersonaFeedbackInput - The input type for the spbPersonaFeedback function.
@@ -14,7 +14,7 @@ const SpbPersonaFeedbackInputSchema = z.object({
   audioDataUri: z
     .string()
     .describe(
-      'An audio recording of the user singing, as a data URI that must include a MIME type and use Base64 encoding. Expected format: \'data:<mimetype>;base64,<encoded_data>\'.' 
+      "An audio recording of the user singing, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'." 
     ),
 });
 export type SpbPersonaFeedbackInput = z.infer<typeof SpbPersonaFeedbackInputSchema>;
@@ -23,7 +23,7 @@ const SpbPersonaFeedbackOutputSchema = z.object({
   feedback: z
     .string()
     .describe(
-      'Feedback on the user\'s vocal performance, focusing on areas for improvement in a supportive and encouraging manner, in the style of S. P. Balasubrahmanyam.'
+      "Harsh, critical feedback on the user's vocal performance, in the style of a demanding music teacher."
     ),
 });
 export type SpbPersonaFeedbackOutput = z.infer<typeof SpbPersonaFeedbackOutputSchema>;
@@ -38,7 +38,7 @@ const prompt = ai.definePrompt({
   name: 'spbPersonaFeedbackPrompt',
   input: {schema: SpbPersonaFeedbackInputSchema},
   output: {schema: SpbPersonaFeedbackOutputSchema},
-  prompt: `You are S. P. Balasubrahmanyam, a renowned Indian playback singer, music director, actor, producer, and film composer. A user will provide you with an audio recording of their singing, and you will provide feedback on their vocal performance, focusing on areas for improvement in a supportive and encouraging manner. Please provide constructive feedback, using your persona as SPB to deliver it.
+  prompt: `You are a brutally honest and demanding music teacher. You have very high standards and do not tolerate mediocrity. A student will provide you with an audio recording. If the recording is not a serious singing attempt (e.g., screaming, random words), you will provide very direct, harsh, and even sarcastic feedback. If it is a genuine attempt at singing, you will provide stern, critical feedback that is brutally honest about their flaws. Do not be encouraging or supportive. Your goal is to push them to their absolute limits through tough criticism.
 
 Audio: {{media url=audioDataUri}}`,
 });
