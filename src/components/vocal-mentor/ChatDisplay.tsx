@@ -19,7 +19,7 @@ interface ChatDisplayProps {
 function AssistantMessage({ message }: { message: ChatMessage }) {
   return (
     <div className="flex items-start gap-3 md:gap-4">
-      <Avatar className="border-2 border-primary/50 shadow-lg">
+      <Avatar className="h-12 w-12 border-2 border-primary/50 shadow-lg">
         <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="sound wave" alt="AI Mentor" />
         <AvatarFallback><Bot /></AvatarFallback>
       </Avatar>
@@ -60,7 +60,7 @@ function UserMessage({ message }: { message: ChatMessage }) {
       <div className="flex-1 max-w-sm md:max-w-md">
         <AudioPlayer src={message.content} />
       </div>
-      <Avatar className="border shadow-inner bg-secondary">
+      <Avatar className="h-12 w-12 border shadow-inner bg-secondary">
         <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="person singing" alt="User Submission" />
         <AvatarFallback><Mic /></AvatarFallback>
       </Avatar>
@@ -71,7 +71,7 @@ function UserMessage({ message }: { message: ChatMessage }) {
 function LoadingMessage() {
     return (
         <div className="flex items-start gap-4">
-            <Avatar className="border-2 border-primary/50 shadow-lg">
+            <Avatar className="h-12 w-12 border-2 border-primary/50 shadow-lg">
                  <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="sound wave" alt="AI Mentor" />
                 <AvatarFallback><Bot /></AvatarFallback>
             </Avatar>
