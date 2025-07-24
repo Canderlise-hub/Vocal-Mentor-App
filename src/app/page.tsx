@@ -1,67 +1,95 @@
+
 'use client';
 
-import { useState } from 'react';
-import { Header } from '@/components/vocal-mentor/Header';
-import { ChatDisplay, type ChatMessage } from '@/components/vocal-mentor/ChatDisplay';
-import { AudioInput } from '@/components/vocal-mentor/AudioInput';
-import { getAiFeedback } from '@/app/actions';
-import { useToast } from '@/hooks/use-toast';
+import { Button } from '@/components/ui/button';
+import { Music, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
-const welcomeMessage: ChatMessage = {
-    role: 'assistant',
-    content: "Alright, I'm ready. I'll give you my honest, expert opinion. Record something or upload a file.",
-    strengths: "Let's see what you've got.",
-    weaknesses: "We'll find out soon enough.",
-};
-
-export default function Home() {
-  const [messages, setMessages] = useState<ChatMessage[]>([welcomeMessage]);
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
-  
-  const handleAudioSubmit = async (audioDataUri: string) => {
-    setIsLoading(true);
-    const userMessage: ChatMessage = { role: 'user', content: audioDataUri };
-    const loadingMessage: ChatMessage = { role: 'loading', content: '...' };
-
-    setMessages(prev => [...prev, userMessage, loadingMessage]);
-
-    const result = await getAiFeedback({ audioDataUri });
-    
-    setMessages(prev => prev.slice(0, -1)); // remove loading message
-
-    if (result.success && result.feedback) {
-      const assistantMessage: ChatMessage = {
-        role: 'assistant',
-        content: result.feedback,
-        strengths: result.strengths,
-        weaknesses: result.weaknesses,
-      };
-      setMessages(prev => [...prev, assistantMessage]);
-    } else {
-        // remove user message on failure
-        setMessages(prev => prev.slice(0, -1)); 
-        toast({
-            variant: 'destructive',
-            title: 'Error',
-            description: result.error || 'Failed to get feedback. Please try again later.',
-        });
-    }
-    
-    setIsLoading(false);
-  };
-
+export default function LandingPage() {
   return (
-    <div className="flex flex-col h-screen bg-background">
-      <Header />
-      <main className="flex-1 flex flex-col min-h-0">
-          <ChatDisplay messages={messages} />
-          <div className="sticky bottom-0 bg-background/80 backdrop-blur-sm">
-             <div className="max-w-4xl mx-auto">
-                <AudioInput isLoading={isLoading} onAudioSubmit={handleAudioSubmit} />
-             </div>
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
+      <header className="p-4 border-b">
+        <div className="max-w-6xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Music className="h-8 w-8 text-primary" />
+            <h1 className="text-2xl font-bold font-headline">Vocal Mentor</h1>
           </div>
+          <Button asChild>
+            <Link href="/mentor">Get Started</Link>
+          </Button>
+        </div>
+      </header>
+
+      <main className="flex-1 flex items-center justify-center text-center p-4">
+        <div className="relative max-w-4xl mx-auto">
+          <div className="absolute -top-20 -left-20 w-40 h-40 bg-primary/20 rounded-full filter blur-3xl opacity-50 animate-blob"></div>
+          <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-accent/20 rounded-full filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+          
+          <div className="relative z-10 space-y-6">
+            <h2 className="text-5xl md:text-7xl font-bold font-headline leading-tight animate-fade-in-up">
+              Unlock Your <span className="text-primary">True Voice.</span>
+            </h2>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
+              Get instant, expert feedback on your singing from our AI-powered vocal coach. Stop guessing, start improving.
+            </p>
+            <div className="animate-fade-in-up animation-delay-600">
+              <Button size="lg" asChild>
+                <Link href="/mentor">
+                  Start Your Session
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
       </main>
+
+      <footer className="p-4 text-center text-muted-foreground text-sm">
+        <p>&copy; {new Date().getFullYear()} Vocal Mentor. All Rights Reserved.</p>
+      </footer>
+
+      <style jsx>{`
+        @keyframes blob {
+          0% {
+            transform: translate(0px, 0px) scale(1);
+          }
+          33% {
+            transform: translate(30px, -50px) scale(1.1);
+          }
+          66% {
+            transform: translate(-20px, 20px) scale(0.9);
+          }
+          100% {
+            transform: translate(0px, 0px) scale(1);
+          }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        
+        @keyframes fade-in-up {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s both;
+        }
+        .animation-delay-300 {
+            animation-delay: 0.3s;
+        }
+        .animation-delay-600 {
+            animation-delay: 0.6s;
+        }
+      `}</style>
     </div>
   );
 }
