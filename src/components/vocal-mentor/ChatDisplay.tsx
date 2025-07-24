@@ -61,7 +61,7 @@ function UserMessage({ message }: { message: ChatMessage }) {
         <AudioPlayer src={message.content} />
       </div>
       <Avatar className="border shadow-inner bg-secondary">
-        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="studio microphone" alt="User Submission" />
+        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="person singing" alt="User Submission" />
         <AvatarFallback><Mic /></AvatarFallback>
       </Avatar>
     </div>
