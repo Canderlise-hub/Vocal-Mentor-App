@@ -16,53 +16,9 @@ const welcomeMessage: ChatMessage = {
 };
 
 export default function MentorPage() {
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([welcomeMessage]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
-
-  useEffect(() => {
-    try {
-      const savedMessages = localStorage.getItem('chatMessages');
-      if (savedMessages) {
-        // We only restore assistant messages, so the history starts with the welcome message
-        // if no other assistant messages are saved.
-        const parsedMessages = JSON.parse(savedMessages);
-        if (Array.isArray(parsedMessages) && parsedMessages.length > 0) {
-            setMessages(parsedMessages);
-        } else {
-            setMessages([welcomeMessage]);
-        }
-      } else {
-        setMessages([welcomeMessage]);
-      }
-    } catch (error) {
-        console.error("Failed to parse messages from localStorage", error);
-        setMessages([welcomeMessage]);
-    }
-  }, []);
-
-  useEffect(() => {
-    // Filter out user messages (which contain large audio data) before saving to localStorage
-    const messagesToSave = messages.filter(msg => msg.role === 'assistant');
-    if (messagesToSave.length > 0) {
-        // Do not save the welcome message if it is the only one.
-        if (messagesToSave.length === 1 && messagesToSave[0].content.startsWith("Alright")) {
-            return;
-        }
-        try {
-            localStorage.setItem('chatMessages', JSON.stringify(messagesToSave));
-        } catch (error) {
-            console.error("Failed to save messages to localStorage", error);
-            // This might happen if storage is full for other reasons.
-            // We can notify the user or handle it silently.
-            toast({
-                variant: 'destructive',
-                title: 'Could not save chat history',
-                description: 'Your browser storage might be full.',
-            });
-        }
-    }
-  }, [messages, toast]);
   
   const handleAudioSubmit = async (audioDataUri: string) => {
     setIsLoading(true);
