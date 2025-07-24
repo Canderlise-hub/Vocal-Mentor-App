@@ -1,0 +1,40 @@
+'use server';
+
+import { spbPersonaFeedback } from '@/ai/flows/spb-persona-feedback';
+import { summarizeSkills } from '@/ai/flows/skill-summarization';
+import { z } from 'zod';
+
+const ActionInputSchema = z.object({
+  audioDataUri: z.string(),
+});
+
+export async function getAiFeedback(input: { audioDataUri: string }) {
+  try {
+    const validatedInput = ActionInputSchema.parse(input);
+
+    const personaFeedback = await spbPersonaFeedback({
+      audioDataUri: validatedInput.audioDataUri,
+    });
+
+    if (!personaFeedback.feedback) {
+      throw new Error('Failed to get feedback from persona.');
+    }
+
+    const skillsSummary = await summarizeSkills({
+      feedback: personaFeedback.feedback,
+    });
+
+    return {
+      success: true,
+      feedback: personaFeedback.feedback,
+      strengths: skillsSummary.strengths,
+      weaknesses: skillsSummary.weaknesses,
+    };
+  } catch (error) {
+    console.error('Error in getAiFeedback:', error);
+    if (error instanceof z.ZodError) {
+      return { success: false, error: 'Invalid input.' };
+    }
+    return { success: false, error: 'An unexpected error occurred. Please try again.' };
+  }
+}
