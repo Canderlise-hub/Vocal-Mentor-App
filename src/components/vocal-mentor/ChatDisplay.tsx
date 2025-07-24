@@ -23,8 +23,8 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
         <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="cool robot" alt="AI Mentor" />
         <AvatarFallback><Bot /></AvatarFallback>
       </Avatar>
-      <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary p-4">
-        <p className="font-bold">AI Feedback</p>
+      <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary/50 p-4 border border-border">
+        <p className="font-bold text-primary">AI Feedback</p>
         <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none space-y-4">
           <p>{message.content}</p>
           {(message.strengths || message.weaknesses) && (
@@ -32,17 +32,17 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
                <CardHeader className="p-4">
                  <CardTitle className="text-base flex items-center gap-2">
                    <Sparkles className="h-5 w-5 text-primary" />
-                   The TL;DR
+                   Summary
                  </CardTitle>
                </CardHeader>
                <CardContent className="space-y-3 p-4 pt-0">
                  <div>
-                   <h4 className="font-semibold mb-1 text-green-400">What's Hot</h4>
+                   <h4 className="font-semibold mb-1 text-green-400">Strengths</h4>
                    <p className="text-muted-foreground text-sm">{message.strengths}</p>
                  </div>
                  <Separator />
                  <div>
-                   <h4 className="font-semibold mb-1 text-amber-400">What's Not</h4>
+                   <h4 className="font-semibold mb-1 text-amber-400">Areas for Improvement</h4>
                    <p className="text-muted-foreground text-sm">{message.weaknesses}</p>
                  </div>
                </CardContent>
@@ -76,7 +76,7 @@ function LoadingMessage() {
             </Avatar>
             <div className="flex items-center gap-2 text-muted-foreground pt-2">
                 <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                <span>Cooking up some feedback...</span>
+                <span>Analyzing your performance...</span>
             </div>
         </div>
     )

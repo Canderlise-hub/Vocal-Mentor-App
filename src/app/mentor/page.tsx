@@ -10,9 +10,9 @@ import { useToast } from '@/hooks/use-toast';
 
 const welcomeMessage: ChatMessage = {
     role: 'assistant',
-    content: "Alright, lay it on me. Record your track or upload a file. I'll tell you if it's fire... or if it's a dumpster fire.",
-    strengths: "Let's see if you've got the sauce.",
-    weaknesses: "Don't be shy, I'm here to help you glow up.",
+    content: "Alright, let's hear what you've got. Record your performance or upload an audio file. I'll give you my professional, unvarnished opinion.",
+    strengths: "I'll be listening for what you do well.",
+    weaknesses: "And I'll identify where you can improve.",
 };
 
 export default function MentorPage() {
@@ -65,10 +65,8 @@ export default function MentorPage() {
       </main>
       <style jsx>{`
         .bg-grid-white\/\[0\.05\] {
-          background-image: linear-gradient(white 1px, transparent 1px), linear-gradient(to right, white 1px, transparent 1px);
+          background-image: linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
           background-size: 4rem 4rem;
-          background-position: center center;
-          background-color: hsl(var(--background));
         }
       `}</style>
     </div>
