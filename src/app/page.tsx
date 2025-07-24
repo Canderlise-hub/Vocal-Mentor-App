@@ -9,9 +9,9 @@ import { useToast } from '@/hooks/use-toast';
 
 const welcomeMessage: ChatMessage = {
     role: 'assistant',
-    content: "Alright, let's hear it. Don't waste my time. Record something or upload a file.",
-    strengths: "TBD",
-    weaknesses: "I'm sure there will be plenty.",
+    content: "Alright, I'm ready. I'll give you my honest, expert opinion. Record something or upload a file.",
+    strengths: "Let's see what you've got.",
+    weaknesses: "We'll find out soon enough.",
 };
 
 export default function Home() {
