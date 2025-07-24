@@ -20,8 +20,8 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
   return (
     <div className="flex items-start gap-3 md:gap-4">
       <Avatar className="border-2 border-primary/50 shadow-lg">
-        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="audio waveform" alt="AI Mentor" />
-        <AvatarFallback><Music /></AvatarFallback>
+        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="sound wave" alt="AI Mentor" />
+        <AvatarFallback><Bot /></AvatarFallback>
       </Avatar>
       <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary/50 p-4 border border-border">
         <p className="font-bold text-primary">Mentor's Feedback</p>
@@ -61,8 +61,8 @@ function UserMessage({ message }: { message: ChatMessage }) {
         <AudioPlayer src={message.content} />
       </div>
       <Avatar className="border shadow-inner bg-secondary">
-        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="microphone sound" alt="User Submission" />
-        <AvatarFallback><User /></AvatarFallback>
+        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="studio microphone" alt="User Submission" />
+        <AvatarFallback><Mic /></AvatarFallback>
       </Avatar>
     </div>
   );
@@ -72,8 +72,8 @@ function LoadingMessage() {
     return (
         <div className="flex items-start gap-4">
             <Avatar className="border-2 border-primary/50 shadow-lg">
-                 <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="audio waveform" alt="AI Mentor" />
-                <AvatarFallback><Music /></AvatarFallback>
+                 <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="sound wave" alt="AI Mentor" />
+                <AvatarFallback><Bot /></AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-2 text-muted-foreground pt-2">
                 <Loader2 className="h-5 w-5 animate-spin text-primary" />
