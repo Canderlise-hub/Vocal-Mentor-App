@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { Loader2, Mic, Sparkles, User, Bot, Star } from 'lucide-react';
+import { Loader2, Mic, Sparkles, User, Bot, Star, Music } from 'lucide-react';
 import { AudioPlayer } from './AudioPlayer';
 
 export interface ChatMessage {
@@ -20,8 +20,8 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
   return (
     <div className="flex items-start gap-3 md:gap-4">
       <Avatar className="border-2 border-primary/50 shadow-lg">
-        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="cool robot" alt="AI Mentor" />
-        <AvatarFallback><Bot /></AvatarFallback>
+        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="audio waveform" alt="AI Mentor" />
+        <AvatarFallback><Music /></AvatarFallback>
       </Avatar>
       <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary/50 p-4 border border-border">
         <p className="font-bold text-primary">Mentor's Feedback</p>
@@ -61,7 +61,8 @@ function UserMessage({ message }: { message: ChatMessage }) {
         <AudioPlayer src={message.content} />
       </div>
       <Avatar className="border shadow-inner bg-secondary">
-        <AvatarFallback><Star className="text-amber-400" /></AvatarFallback>
+        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="microphone sound" alt="User Submission" />
+        <AvatarFallback><User /></AvatarFallback>
       </Avatar>
     </div>
   );
@@ -71,8 +72,8 @@ function LoadingMessage() {
     return (
         <div className="flex items-start gap-4">
             <Avatar className="border-2 border-primary/50 shadow-lg">
-                 <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="cool robot" alt="AI Mentor" />
-                <AvatarFallback><Bot /></AvatarFallback>
+                 <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="audio waveform" alt="AI Mentor" />
+                <AvatarFallback><Music /></AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-2 text-muted-foreground pt-2">
                 <Loader2 className="h-5 w-5 animate-spin text-primary" />

@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Waves } from 'lucide-react';
+import { ArrowRight, Mic, Waves } from 'lucide-react';
 import Link from 'next/link';
 
 export default function LandingPage() {
@@ -15,7 +15,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
-              <Waves className="h-8 w-8 text-primary" />
+              <Mic className="h-8 w-8 text-primary" />
               <h1 className="text-2xl font-bold font-headline">Vocal Mentor</h1>
             </div>
             <Button asChild>
