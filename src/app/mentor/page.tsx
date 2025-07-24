@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Header } from '@/components/vocal-mentor/Header';
 import { ChatDisplay, type ChatMessage } from '@/components/vocal-mentor/ChatDisplay';
 import { AudioInput } from '@/components/vocal-mentor/AudioInput';
@@ -16,9 +16,33 @@ const welcomeMessage: ChatMessage = {
 };
 
 export default function MentorPage() {
-  const [messages, setMessages] = useState<ChatMessage[]>([welcomeMessage]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    try {
+      const savedMessages = localStorage.getItem('chatMessages');
+      if (savedMessages) {
+        setMessages(JSON.parse(savedMessages));
+      } else {
+        setMessages([welcomeMessage]);
+      }
+    } catch (error) {
+        console.error("Failed to parse messages from localStorage", error);
+        setMessages([welcomeMessage]);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (messages.length > 0) {
+        // Do not save the welcome message if it is the only one.
+        if (messages.length === 1 && messages[0].role === 'assistant' && messages[0].content.startsWith("Alright")) {
+            return;
+        }
+        localStorage.setItem('chatMessages', JSON.stringify(messages));
+    }
+  }, [messages]);
   
   const handleAudioSubmit = async (audioDataUri: string) => {
     setIsLoading(true);
