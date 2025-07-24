@@ -67,7 +67,7 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
       toast({
         variant: 'destructive',
         title: 'Invalid File',
-        description: 'Please upload a valid audio file (.mp3, .wav, etc.).',
+        description: 'Please upload a valid audio file (e.g., .mp3, .wav).',
       });
     }
   };
@@ -102,7 +102,7 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
             Upload File
           </label>
         </Button>
-        <input id="audio-upload" type="file" accept="audio/*" onChange={handleFileUpload} className="hidden" />
+        <input id="audio-upload" type="file" accept="audio/wav,audio/mpeg,audio/mp3,audio/x-m4a,audio/*" onChange={handleFileUpload} className="hidden" />
 
         <Button onClick={handleSubmit} disabled={!audioURL || isLoading} size="icon">
           {isLoading ? (
