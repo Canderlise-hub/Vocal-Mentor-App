@@ -2,40 +2,46 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Music, ArrowRight } from 'lucide-react';
+import { Music, ArrowRight, Mic, Sparkles, Star } from 'lucide-react';
 import Link from 'next/link';
 
 export default function LandingPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
-      <header className="p-4 border-b">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Music className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold font-headline">Vocal Mentor</h1>
+    <div className="flex flex-col min-h-screen bg-background text-foreground overflow-hidden">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center gap-3">
+              <Music className="h-8 w-8 text-primary" />
+              <h1 className="text-2xl font-bold font-headline">Vocal Mentor</h1>
+            </div>
+            <Button asChild>
+              <Link href="/mentor">Get Feedback</Link>
+            </Button>
           </div>
-          <Button asChild>
-            <Link href="/mentor">Get Started</Link>
-          </Button>
         </div>
       </header>
 
       <main className="flex-1 flex items-center justify-center text-center p-4">
-        <div className="relative max-w-4xl mx-auto">
-          <div className="absolute -top-20 -left-20 w-40 h-40 bg-primary/20 rounded-full filter blur-3xl opacity-50 animate-blob"></div>
-          <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-accent/20 rounded-full filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+        <div className="relative max-w-5xl mx-auto">
+          <div className="absolute -top-40 -left-40 w-72 h-72 bg-primary/30 rounded-full filter blur-3xl opacity-40 animate-blob"></div>
+          <div className="absolute -bottom-40 -right-40 w-72 h-72 bg-fuchsia-500/30 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
+          <div className="absolute -bottom-20 -left-20 w-56 h-56 bg-purple-500/30 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-4000"></div>
           
-          <div className="relative z-10 space-y-6">
-            <h2 className="text-5xl md:text-7xl font-bold font-headline leading-tight animate-fade-in-up">
-              Unlock Your <span className="text-primary">True Voice.</span>
+          <div className="relative z-10 space-y-8">
+            <div className="inline-block bg-secondary rounded-full px-4 py-2 text-sm animate-fade-in-down">
+              <span className="font-semibold text-primary">AI-Powered</span> Vocal Feedback
+            </div>
+            <h2 className="text-5xl md:text-8xl font-extrabold font-headline leading-tight animate-fade-in-up tracking-tighter">
+              Find Your <span className="text-primary tracking-normal">Voice.</span>
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
-              Get instant, expert feedback on your singing from our AI-powered vocal coach. Stop guessing, start improving.
+              Drop a track or record on the spot. Get instant, expert AI feedback. Level up your vocals, no cap.
             </p>
             <div className="animate-fade-in-up animation-delay-600">
-              <Button size="lg" asChild>
+              <Button size="lg" asChild className="rounded-full text-lg font-semibold shadow-lg shadow-primary/20 hover:scale-105 transition-transform duration-300">
                 <Link href="/mentor">
-                  Start Your Session
+                  Start Free Session
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
@@ -45,7 +51,7 @@ export default function LandingPage() {
       </main>
 
       <footer className="p-4 text-center text-muted-foreground text-sm">
-        <p>&copy; {new Date().getFullYear()} Vocal Mentor. All Rights Reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Vocal Mentor. Drop the mic.</p>
       </footer>
 
       <style jsx>{`
@@ -54,26 +60,29 @@ export default function LandingPage() {
             transform: translate(0px, 0px) scale(1);
           }
           33% {
-            transform: translate(30px, -50px) scale(1.1);
+            transform: translate(40px, -60px) scale(1.2);
           }
           66% {
-            transform: translate(-20px, 20px) scale(0.9);
+            transform: translate(-30px, 30px) scale(0.8);
           }
           100% {
             transform: translate(0px, 0px) scale(1);
           }
         }
         .animate-blob {
-          animation: blob 7s infinite;
+          animation: blob 10s infinite;
         }
         .animation-delay-2000 {
             animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
         }
         
         @keyframes fade-in-up {
           from {
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(25px);
           }
           to {
             opacity: 1;
@@ -81,8 +90,23 @@ export default function LandingPage() {
           }
         }
         .animate-fade-in-up {
-            animation: fade-in-up 0.8s both;
+            animation: fade-in-up 0.8s ease-out both;
         }
+
+        @keyframes fade-in-down {
+          from {
+            opacity: 0;
+            transform: translateY(-25px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fade-in-down {
+            animation: fade-in-down 0.8s ease-out both;
+        }
+
         .animation-delay-300 {
             animation-delay: 0.3s;
         }

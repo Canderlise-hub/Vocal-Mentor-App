@@ -13,6 +13,7 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -46,6 +47,19 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
       setIsPlaying(!isPlaying);
     }
   };
+  
+  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const progressBar = progressBarRef.current;
+    const audio = audioRef.current;
+    if (progressBar && audio) {
+        const rect = progressBar.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const newTime = (clickX / rect.width) * duration;
+        audio.currentTime = newTime;
+        setCurrentTime(newTime);
+    }
+  };
+
 
   const formatTime = (time: number) => {
     if (isNaN(time) || time === Infinity) {
@@ -57,18 +71,24 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
   };
 
   return (
-    <div className="flex items-center gap-2 rounded-lg bg-secondary p-3">
+    <div className="flex items-center gap-3 rounded-xl bg-secondary p-3 shadow-inner">
       <audio ref={audioRef} src={src} preload="metadata"></audio>
-      <Button onClick={togglePlayPause} variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
-        {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+      <Button onClick={togglePlayPause} variant="ghost" size="icon" className="h-9 w-9 flex-shrink-0 rounded-full bg-background/50 hover:bg-primary/20">
+        {isPlaying ? <Pause className="h-4 w-4 text-primary" /> : <Play className="h-4 w-4 text-primary" />}
       </Button>
-      <div className="relative h-2 flex-grow bg-muted rounded-full">
+      <div 
+        ref={progressBarRef}
+        onClick={handleProgressClick}
+        className="relative h-1.5 flex-grow bg-background/50 rounded-full cursor-pointer group"
+      >
         <div
-          className="absolute h-2 bg-primary rounded-full"
+          className="absolute h-1.5 bg-primary rounded-full"
           style={{ width: `${(currentTime / duration) * 100 || 0}%` }}
-        ></div>
+        >
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
       </div>
-      <span className="text-xs text-muted-foreground w-12 text-center">{formatTime(duration)}</span>
+      <span className="text-xs text-muted-foreground w-12 text-center font-mono">{formatTime(currentTime)}/{formatTime(duration)}</span>
     </div>
   );
 }

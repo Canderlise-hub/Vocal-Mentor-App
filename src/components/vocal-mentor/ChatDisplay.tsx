@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { Loader2, Mic, Sparkles } from 'lucide-react';
+import { Loader2, Mic, Sparkles, User, Bot } from 'lucide-react';
 import { AudioPlayer } from './AudioPlayer';
 
 export interface ChatMessage {
@@ -18,32 +18,32 @@ interface ChatDisplayProps {
 
 function AssistantMessage({ message }: { message: ChatMessage }) {
   return (
-    <div className="flex items-start gap-4">
-      <Avatar className="border">
-        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="teacher angry" alt="Teacher" />
-        <AvatarFallback>T</AvatarFallback>
+    <div className="flex items-start gap-3 md:gap-4">
+      <Avatar className="border-2 border-primary/50 shadow-lg">
+        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="cool robot" alt="AI Mentor" />
+        <AvatarFallback><Bot /></AvatarFallback>
       </Avatar>
-      <div className="flex-1">
-        <p className="font-bold mb-2">Teacher's Feedback</p>
-        <div className="prose prose-invert text-foreground max-w-none space-y-4">
+      <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary p-4">
+        <p className="font-bold">AI Feedback</p>
+        <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none space-y-4">
           <p>{message.content}</p>
           {(message.strengths || message.weaknesses) && (
-             <Card className="mt-4 bg-secondary">
-               <CardHeader>
-                 <CardTitle className="text-lg flex items-center gap-2">
+             <Card className="mt-4 bg-background/50 border-primary/20">
+               <CardHeader className="p-4">
+                 <CardTitle className="text-base flex items-center gap-2">
                    <Sparkles className="h-5 w-5 text-primary" />
-                   Skill Summary
+                   The TL;DR
                  </CardTitle>
                </CardHeader>
-               <CardContent className="space-y-4">
+               <CardContent className="space-y-3 p-4 pt-0">
                  <div>
-                   <h4 className="font-semibold mb-1">Strengths</h4>
-                   <p className="text-muted-foreground">{message.strengths}</p>
+                   <h4 className="font-semibold mb-1 text-green-400">What's Hot</h4>
+                   <p className="text-muted-foreground text-sm">{message.strengths}</p>
                  </div>
                  <Separator />
                  <div>
-                   <h4 className="font-semibold mb-1">Areas for Improvement</h4>
-                   <p className="text-muted-foreground">{message.weaknesses}</p>
+                   <h4 className="font-semibold mb-1 text-amber-400">What's Not</h4>
+                   <p className="text-muted-foreground text-sm">{message.weaknesses}</p>
                  </div>
                </CardContent>
              </Card>
@@ -56,13 +56,12 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
 
 function UserMessage({ message }: { message: ChatMessage }) {
   return (
-    <div className="flex items-start gap-4 justify-end">
-      <div className="flex-1 max-w-md">
-        <p className="font-bold mb-2 text-right">Your Submission</p>
+    <div className="flex items-start gap-3 md:gap-4 justify-end">
+      <div className="flex-1 max-w-sm md:max-w-md">
         <AudioPlayer src={message.content} />
       </div>
       <Avatar className="border">
-        <AvatarFallback><Mic /></AvatarFallback>
+        <AvatarFallback><User /></AvatarFallback>
       </Avatar>
     </div>
   );
@@ -71,13 +70,13 @@ function UserMessage({ message }: { message: ChatMessage }) {
 function LoadingMessage() {
     return (
         <div className="flex items-start gap-4">
-            <Avatar className="border">
-                <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="teacher angry" alt="Teacher" />
-                <AvatarFallback>T</AvatarFallback>
+            <Avatar className="border-2 border-primary/50 shadow-lg">
+                 <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="cool robot" alt="AI Mentor" />
+                <AvatarFallback><Bot /></AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-2 text-muted-foreground pt-2">
-                <Loader2 className="h-5 w-5 animate-spin" />
-                <span>Let's get this over with...</span>
+                <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                <span>Cooking up some feedback...</span>
             </div>
         </div>
     )
@@ -86,7 +85,7 @@ function LoadingMessage() {
 export function ChatDisplay({ messages }: ChatDisplayProps) {
   return (
     <ScrollArea className="flex-1 p-4 md:p-6">
-      <div className="max-w-4xl mx-auto space-y-8">
+      <div className="max-w-3xl mx-auto space-y-8">
         {messages.map((msg, index) => {
           switch (msg.role) {
             case 'user':

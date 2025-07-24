@@ -10,9 +10,9 @@ import { useToast } from '@/hooks/use-toast';
 
 const welcomeMessage: ChatMessage = {
     role: 'assistant',
-    content: "Alright, I'm ready. I'll give you my honest, expert opinion. Record something or upload a file.",
-    strengths: "Let's see what you've got.",
-    weaknesses: "We'll find out soon enough.",
+    content: "Alright, lay it on me. Record your track or upload a file. I'll tell you if it's fire... or if it's a dumpster fire.",
+    strengths: "Let's see if you've got the sauce.",
+    weaknesses: "Don't be shy, I'm here to help you glow up.",
 };
 
 export default function MentorPage() {
@@ -44,8 +44,8 @@ export default function MentorPage() {
         setMessages(prev => prev.slice(0, -1)); 
         toast({
             variant: 'destructive',
-            title: 'Error',
-            description: result.error || 'Failed to get feedback. Please try again later.',
+            title: 'Yikes, an Error!',
+            description: result.error || 'Something went wrong. Try again in a bit.',
         });
     }
     
@@ -53,16 +53,24 @@ export default function MentorPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-background">
+    <div className="flex flex-col h-screen bg-background bg-grid-white/[0.05]">
       <Header />
       <main className="flex-1 flex flex-col min-h-0">
           <ChatDisplay messages={messages} />
-          <div className="sticky bottom-0 bg-background/80 backdrop-blur-sm">
-             <div className="max-w-4xl mx-auto">
+          <div className="sticky bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent">
+             <div className="max-w-3xl mx-auto px-4 pb-4">
                 <AudioInput isLoading={isLoading} onAudioSubmit={handleAudioSubmit} />
              </div>
           </div>
       </main>
+      <style jsx>{`
+        .bg-grid-white\/\[0\.05\] {
+          background-image: linear-gradient(white 1px, transparent 1px), linear-gradient(to right, white 1px, transparent 1px);
+          background-size: 4rem 4rem;
+          background-position: center center;
+          background-color: hsl(var(--background));
+        }
+      `}</style>
     </div>
   );
 }

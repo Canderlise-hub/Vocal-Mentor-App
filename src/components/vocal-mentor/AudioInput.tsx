@@ -35,15 +35,15 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
           setAudioURL(reader.result as string);
         };
         audioChunksRef.current = [];
-        stream.getTracks().forEach(track => track.stop()); // Stop the microphone access
+        stream.getTracks().forEach(track => track.stop());
       };
       mediaRecorderRef.current.start();
     } catch (err) {
       console.error('Error starting recording:', err);
       toast({
         variant: 'destructive',
-        title: 'Recording Error',
-        description: 'Could not start recording. Please ensure microphone permissions are granted.',
+        title: 'Mic Check Failed',
+        description: 'Could not start recording. Grant mic permissions and try again.',
       });
     }
   };
@@ -66,7 +66,7 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
     } else {
       toast({
         variant: 'destructive',
-        title: 'Invalid File',
+        title: 'Wrong File Type',
         description: 'Please upload a valid audio file (e.g., .mp3, .wav).',
       });
     }
@@ -80,50 +80,43 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
   };
 
   return (
-    <Card className="p-4 rounded-t-xl rounded-b-none border-x-0 border-b-0">
+    <Card className="p-3 rounded-2xl border-border bg-secondary/80 backdrop-blur-sm shadow-2xl shadow-primary/10">
       <div className="flex items-center gap-2">
-        {isRecording ? (
-          <Button onClick={handleStopRecording} variant="destructive" className="flex-1">
-            <StopCircle className="mr-2 h-4 w-4" />
-            Stop Recording
-          </Button>
+        {audioURL && !isLoading ? (
+          <div className="flex-1 flex items-center gap-2 text-sm text-green-400 p-2 bg-background/50 rounded-lg">
+            <FileAudio className="h-4 w-4" />
+            <span>Audio is ready to send!</span>
+          </div>
+        ) : isRecording ? (
+           <div className="flex-1 flex items-center justify-center gap-2 text-sm text-red-400 p-2 bg-background/50 rounded-lg">
+             <div className="h-2 w-2 rounded-full bg-red-500 animate-pulse"></div>
+             <span>Recording...</span>
+           </div>
         ) : (
-          <Button onClick={handleStartRecording} disabled={isLoading} variant="outline" className="flex-1">
-            <Mic className="mr-2 h-4 w-4" />
-            Record
-          </Button>
+          <>
+            <Button onClick={handleStartRecording} disabled={isLoading} variant="ghost" className="flex-1">
+              <Mic className="mr-2" /> Record
+            </Button>
+            <div className="text-sm text-muted-foreground">or</div>
+            <Button asChild variant="ghost" className="flex-1" disabled={isLoading}>
+              <label htmlFor="audio-upload" className="cursor-pointer flex items-center">
+                <Upload className="mr-2" /> Upload
+              </label>
+            </Button>
+            <input id="audio-upload" type="file" accept="audio/*" onChange={handleFileUpload} className="hidden" />
+          </>
         )}
         
-        <div className="text-sm text-muted-foreground">or</div>
-        
-        <Button asChild variant="outline" className="flex-1" disabled={isLoading}>
-          <label htmlFor="audio-upload" className="cursor-pointer">
-            <Upload className="mr-2 h-4 w-4" />
-            Upload File
-          </label>
-        </Button>
-        <input id="audio-upload" type="file" accept="audio/wav,audio/mpeg,audio/mp3,audio/x-m4a,audio/*" onChange={handleFileUpload} className="hidden" />
-
-        <Button onClick={handleSubmit} disabled={!audioURL || isLoading} size="icon">
-          {isLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Send className="h-4 w-4" />
-          )}
-        </Button>
+        {isRecording ? (
+           <Button onClick={handleStopRecording} variant="destructive" size="icon" className="rounded-full">
+            <StopCircle />
+          </Button>
+        ) : (
+          <Button onClick={handleSubmit} disabled={!audioURL || isLoading} size="icon" className="rounded-full bg-primary hover:bg-primary/90">
+            {isLoading ? <Loader2 className="animate-spin" /> : <Send />}
+          </Button>
+        )}
       </div>
-      {audioURL && !isLoading && (
-        <div className="mt-4 flex items-center gap-2 text-sm text-green-400 p-2 bg-secondary rounded-lg">
-          <FileAudio className="h-4 w-4" />
-          <span>Audio ready for submission.</span>
-        </div>
-      )}
-      {isRecording && (
-        <div className="mt-4 flex items-center justify-center gap-2 text-sm text-destructive p-2 bg-secondary rounded-lg">
-            <div className="h-2 w-2 rounded-full bg-destructive animate-pulse"></div>
-            <span>Recording...</span>
-        </div>
-      )}
     </Card>
   );
 }
