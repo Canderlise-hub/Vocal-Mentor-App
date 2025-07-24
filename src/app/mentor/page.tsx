@@ -53,7 +53,10 @@ export default function MentorPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-background bg-grid-white/[0.05]">
+    <div className="flex flex-col h-screen bg-background">
+       <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem]">
+        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,#31025933,transparent)]"></div>
+      </div>
       <Header />
       <main className="flex-1 flex flex-col min-h-0">
           <ChatDisplay messages={messages} />
@@ -63,12 +66,6 @@ export default function MentorPage() {
              </div>
           </div>
       </main>
-      <style jsx>{`
-        .bg-grid-white\/\[0\.05\] {
-          background-image: linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
-          background-size: 4rem 4rem;
-        }
-      `}</style>
     </div>
   );
 }

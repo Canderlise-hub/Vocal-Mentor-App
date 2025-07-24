@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { Loader2, Mic, Sparkles, User, Bot } from 'lucide-react';
+import { Loader2, Mic, Sparkles, User, Bot, Star } from 'lucide-react';
 import { AudioPlayer } from './AudioPlayer';
 
 export interface ChatMessage {
@@ -24,7 +24,7 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
         <AvatarFallback><Bot /></AvatarFallback>
       </Avatar>
       <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary/50 p-4 border border-border">
-        <p className="font-bold text-primary">AI Feedback</p>
+        <p className="font-bold text-primary">Mentor's Feedback</p>
         <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none space-y-4">
           <p>{message.content}</p>
           {(message.strengths || message.weaknesses) && (
@@ -60,8 +60,8 @@ function UserMessage({ message }: { message: ChatMessage }) {
       <div className="flex-1 max-w-sm md:max-w-md">
         <AudioPlayer src={message.content} />
       </div>
-      <Avatar className="border">
-        <AvatarFallback><User /></AvatarFallback>
+      <Avatar className="border shadow-inner bg-secondary">
+        <AvatarFallback><Star className="text-amber-400" /></AvatarFallback>
       </Avatar>
     </div>
   );

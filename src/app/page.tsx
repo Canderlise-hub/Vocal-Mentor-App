@@ -2,17 +2,20 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Music, ArrowRight, Mic, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, Waves } from 'lucide-react';
 import Link from 'next/link';
 
 export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground overflow-hidden">
+      <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem]">
+        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,#31025933,transparent)]"></div>
+      </div>
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
-              <Music className="h-8 w-8 text-primary" />
+              <Waves className="h-8 w-8 text-primary" />
               <h1 className="text-2xl font-bold font-headline">Vocal Mentor</h1>
             </div>
             <Button asChild>
