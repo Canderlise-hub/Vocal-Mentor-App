@@ -24,8 +24,8 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
       const stream = await navigator.mediaDevices.getUserMedia({ 
         audio: {
           echoCancellation: false,
-          noiseSuppression: true,
-          autoGainControl: true,
+          noiseSuppression: false,
+          autoGainControl: false,
         }
       });
       setIsRecording(true);
