@@ -18,6 +18,7 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
   useEffect(() => {
     const audio = audioRef.current;
     if (audio) {
+        audio.muted = false; // Ensure audio is not muted
       const setAudioData = () => {
         setDuration(audio.duration);
         setCurrentTime(audio.currentTime);
