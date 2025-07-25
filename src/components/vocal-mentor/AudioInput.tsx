@@ -21,19 +21,14 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
 
   const handleStartRecording = async () => {
     try {
+      // Request stream with all audio processing disabled from the start
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: true,
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+        },
       });
-
-      // Apply constraints to disable all audio processing
-      const audioTracks = stream.getAudioTracks();
-      if (audioTracks.length > 0) {
-          audioTracks[0].applyConstraints({
-              echoCancellation: false,
-              noiseSuppression: false,
-              autoGainControl: false,
-          });
-      }
 
       setIsRecording(true);
       setAudioURL(null);
@@ -46,7 +41,7 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
         }
       };
       mediaRecorderRef.current.onstop = () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: mediaRecorderRef.current?.mimeType || 'audio/webm' });
+        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
         const reader = new FileReader();
         reader.readAsDataURL(audioBlob);
         reader.onloadend = () => {
