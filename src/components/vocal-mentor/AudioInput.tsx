@@ -21,7 +21,13 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
 
   const handleStartRecording = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({ 
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: true,
+          autoGainControl: true,
+        }
+      });
       setIsRecording(true);
       setAudioURL(null);
       
