@@ -22,17 +22,12 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
   const handleStartRecording = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ 
-        audio: {
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-        }
+        audio: true
       });
       setIsRecording(true);
       setAudioURL(null);
       
-      const options = { mimeType: 'audio/webm;codecs=opus' };
-      mediaRecorderRef.current = new MediaRecorder(stream, options);
+      mediaRecorderRef.current = new MediaRecorder(stream);
       
       mediaRecorderRef.current.ondataavailable = (event) => {
         if (event.data.size > 0) {
@@ -40,7 +35,7 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
         }
       };
       mediaRecorderRef.current.onstop = () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: options.mimeType });
+        const audioBlob = new Blob(audioChunksRef.current, { type: mediaRecorderRef.current?.mimeType });
         const reader = new FileReader();
         reader.readAsDataURL(audioBlob);
         reader.onloadend = () => {
