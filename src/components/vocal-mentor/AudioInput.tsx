@@ -21,7 +21,6 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
 
   const handleStartRecording = async () => {
     try {
-      // Request stream with all audio processing disabled from the start
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: false,
@@ -33,7 +32,7 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
       setIsRecording(true);
       setAudioURL(null);
       
-      mediaRecorderRef.current = new MediaRecorder(stream);
+      mediaRecorderRef.current = new MediaRecorder(stream, { mimeType: 'audio/webm' });
       
       mediaRecorderRef.current.ondataavailable = (event) => {
         if (event.data.size > 0) {
