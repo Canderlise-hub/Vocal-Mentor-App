@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Play, Pause } from 'lucide-react';
@@ -18,7 +19,6 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
   useEffect(() => {
     const audio = audioRef.current;
     if (audio) {
-        audio.muted = false; // Ensure audio is not muted
       const setAudioData = () => {
         setDuration(audio.duration);
         setCurrentTime(audio.currentTime);
@@ -40,6 +40,9 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
 
   const togglePlayPause = () => {
     if (audioRef.current) {
+        if (audioRef.current.muted) {
+            audioRef.current.muted = false;
+        }
       if (isPlaying) {
         audioRef.current.pause();
       } else {
