@@ -26,7 +26,7 @@ function ScoreRing({ score }: { score: number }) {
     else if (score < 75) scoreColor = 'text-amber-400';
 
     return (
-        <div className="relative h-24 w-24">
+        <div className="relative h-28 w-28 flex-shrink-0">
             <svg className="absolute inset-0" viewBox="0 0 100 100">
                 <circle
                     className="text-secondary"
@@ -52,8 +52,8 @@ function ScoreRing({ score }: { score: number }) {
                 />
             </svg>
             <div className={`absolute inset-0 flex flex-col items-center justify-center ${scoreColor}`}>
-                <span className="text-3xl font-bold">{score}</span>
-                <span className="text-xs font-medium uppercase">Score</span>
+                <span className="text-4xl font-bold">{score}</span>
+                <span className="text-xs font-medium uppercase tracking-widest">Score</span>
             </div>
         </div>
     );
@@ -67,34 +67,39 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
         <AvatarFallback><Bot /></AvatarFallback>
       </Avatar>
       <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary/50 p-4 border border-border">
-        <div className="flex justify-between items-start">
-            <p className="font-bold text-primary">Mentor's Feedback</p>
+        
+        <div className="flex flex-col md:flex-row gap-4 items-center">
             {message.score && <ScoreRing score={message.score} />}
+            <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none">
+              <p className="text-lg font-bold text-primary">Mentor's Notes</p>
+              <p>{message.content}</p>
+            </div>
         </div>
-        <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none space-y-4">
-          <p>{message.content}</p>
-          {(message.strengths || message.weaknesses) && (
-             <Card className="mt-4 bg-background/50 border-primary/20">
-               <CardHeader className="p-4">
-                 <CardTitle className="text-base flex items-center gap-2">
-                   <Sparkles className="h-5 w-5 text-primary" />
-                   Summary
-                 </CardTitle>
-               </CardHeader>
-               <CardContent className="space-y-3 p-4 pt-0">
-                 <div>
-                   <h4 className="font-semibold mb-1 text-green-400">Strengths</h4>
-                   <p className="text-muted-foreground text-sm">{message.strengths}</p>
-                 </div>
-                 <Separator />
-                 <div>
-                   <h4 className="font-semibold mb-1 text-amber-400">Areas for Improvement</h4>
-                   <p className="text-muted-foreground text-sm">{message.weaknesses}</p>
-                 </div>
-               </CardContent>
-             </Card>
-          )}
-        </div>
+
+        {(message.strengths || message.weaknesses) && (
+            <>
+                <Separator />
+                <Card className="bg-transparent border-0 shadow-none">
+                    <CardHeader className="p-0 pb-3">
+                        <CardTitle className="text-base flex items-center gap-2">
+                        <Sparkles className="h-5 w-5 text-primary" />
+                        Summary
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3 p-0">
+                        <div>
+                        <h4 className="font-semibold mb-1 text-green-400">Strengths</h4>
+                        <p className="text-muted-foreground text-sm">{message.strengths}</p>
+                        </div>
+                        <Separator className="bg-border/50"/>
+                        <div>
+                        <h4 className="font-semibold mb-1 text-amber-400">Areas for Improvement</h4>
+                        <p className="text-muted-foreground text-sm">{message.weaknesses}</p>
+                        </div>
+                    </CardContent>
+                </Card>
+            </>
+        )}
       </div>
     </div>
   );
