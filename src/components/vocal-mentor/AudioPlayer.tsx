@@ -92,7 +92,7 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
           <div className="absolute right-0 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
         </div>
       </div>
-      <span className="text-xs text-muted-foreground w-12 text-center font-mono">{formatTime(currentTime)}/{formatTime(duration)}</span>
+      <span className="text-xs text-muted-foreground w-20 text-center font-mono">{formatTime(currentTime)}/{formatTime(duration)}</span>
     </div>
   );
 }

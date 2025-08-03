@@ -114,7 +114,7 @@ function UserMessage({ message }: { message: ChatMessage }) {
       <div className="flex-1 max-w-sm md:max-w-md">
         <AudioPlayer src={Array.isArray(message.content) ? message.content[0] : message.content} />
       </div>
-      <Avatar className="h-12 w-12 border shadow-inner bg-secondary">
+      <Avatar className="h-12 w-12 border shadow-inner bg-secondary flex-shrink-0">
         <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="person singing" alt="User Submission" />
         <AvatarFallback><Mic /></AvatarFallback>
       </Avatar>
