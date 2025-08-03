@@ -33,7 +33,6 @@ export default function MentorPage() {
       const assistantMessage: ChatMessage = {
         role: 'assistant',
         content: result.feedback,
-        analysis: result.analysis,
         score: result.score,
         strengths: result.strengths,
         weaknesses: result.weaknesses,
