@@ -20,12 +20,21 @@ export async function getAiFeedback(input: { audioDataUri: string }) {
       throw new Error('Failed to get feedback from persona.');
     }
 
+    if (!personaFeedback.singingDetected) {
+      return {
+        success: true,
+        feedback: personaFeedback.feedback,
+        singingDetected: false,
+      };
+    }
+
     const skillsSummary = await summarizeSkills({
       feedback: personaFeedback.feedback.join('\\n\\n'),
     });
 
     return {
       success: true,
+      singingDetected: true,
       feedback: personaFeedback.feedback,
       score: personaFeedback.score,
       strengths: skillsSummary.strengths,
