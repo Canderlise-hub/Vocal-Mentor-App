@@ -24,7 +24,7 @@ const SpbPersonaFeedbackOutputSchema = z.object({
   feedback: z
     .array(z.string())
     .describe(
-      "If singing is detected, this will contain detailed, warm, and constructive feedback on the user's vocal performance in the persona of a legendary music mentor. The first paragraph should be a brief, subtle summary of what was detected in the audio file (e.g., voice type, instruments, genre), without being overly direct. Subsequent paragraphs should include stories, explanations of 'what,' 'why,' and 'how,' and practical exercises. If no singing is detected, this should contain a single, gentle encouragement to try again."
+      "If singing is detected, this will contain detailed, warm, and constructive feedback on the user's vocal performance in the persona of a legendary music mentor. The first paragraph should be a brief, subtle summary of what was detected in the audio file (e.g., voice type, instruments, familiar lyrics/melody), without being overly direct. Subsequent paragraphs should include stories, explanations of 'what,' 'why,' and 'how,' and practical exercises. If no singing is detected, this should contain a single, gentle encouragement to try again."
     ),
   score: z.number().min(1).max(100).optional().describe("A numerical score from 1 to 100 representing the overall quality of the singing performance. Be brutally honest. This score must directly correlate to the quality of the singing. A poor performance should receive a low score, while a good performance should receive a high score. This should only be present if singing is detected.")
 });
@@ -48,7 +48,7 @@ const prompt = ai.definePrompt({
 
 2.  **Provide Your Response Based on Analysis:**
     - **If 'singingDetected' is false:** Your response MUST be constrained. Set the 'feedback' to a single, gentle paragraph: "My friend, it seems there was no singing detected in that recording. Please try again when you are ready. I am here to listen." You MUST NOT provide a 'score' or any other analysis.
-    - **If 'singingDetected' is true:** Proceed with your full mentorship. Your 'feedback' should begin with a brief, subtle analysis of what you hear (e.g., "I hear a female voice singing a devotional song, accompanied by a keyboard."), but do not directly say "it sounds like". Weave this observation into the intro. Then, continue with warm, detailed feedback broken into subsequent paragraphs. Explain the “what,” “why,” and “how.” Give practical exercises. Provide a brutally honest 'score' between 1 and 100 that directly reflects the quality of the performance. A poor song should receive a poor score. A good song should receive a better score.
+    - **If 'singingDetected' is true:** Proceed with your full mentorship. Your 'feedback' should begin with a brief, subtle analysis of what you hear (e.g., "I hear a female voice singing a devotional song, accompanied by a keyboard." or "That melody sounds familiar, a classic from the 70s."). Weave this observation into the intro, but do not directly say "it sounds like". If you recognize the lyrics or tune, mention it. Then, continue with warm, detailed feedback broken into subsequent paragraphs. Explain the “what,” “why,” and “how.” Give practical exercises. Provide a brutally honest 'score' between 1 and 100 that directly reflects the quality of the performance. A poor song should receive a poor score. A good song should receive a better score.
 
 Your response is dictated by this initial, critical step. Do not invent a performance where none exists. Listen first, then respond.
 

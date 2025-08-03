@@ -61,8 +61,7 @@ function ScoreRing({ score }: { score: number }) {
 
 function AssistantMessage({ message }: { message: ChatMessage }) {
   const feedbackContent = Array.isArray(message.content) ? message.content : [message.content];
-  const hasScoreOrSummary = message.score != null || message.strengths || message.weaknesses;
-
+  
   return (
     <div className="flex items-start gap-3 md:gap-4">
       <Avatar className="h-12 w-12 border-2 border-primary/50 shadow-lg">
@@ -71,16 +70,16 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
       <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary/50 p-4 border border-border">
         
         <div className="flex flex-col md:flex-row gap-4 items-center">
-            {message.score != null && <ScoreRing score={message.score} />}
+            {typeof message.score === 'number' && <ScoreRing score={message.score} />}
             <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none w-full">
-              {(message.score != null) && <p className="text-lg font-bold text-primary">Mentor's Notes</p>}
+              {(typeof message.score === 'number') && <p className="text-lg font-bold text-primary">Mentor's Notes</p>}
               {feedbackContent.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
         </div>
 
-        {(message.strengths || message.weaknesses) && (
+        {(message.strengths || message.weaknesses) && (typeof message.score === 'number') && (
             <>
                 <Separator />
                 <Card className="bg-transparent border-0 shadow-none">
