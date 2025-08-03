@@ -26,7 +26,7 @@ const SpbPersonaFeedbackOutputSchema = z.object({
     .describe(
       "Detailed, warm, and constructive feedback on the user's vocal performance in the persona of a legendary music mentor. Include stories, explanations of 'what,' 'why,' and 'how,' and practical exercises. Each element in the array is a separate paragraph. If no singing is detected, this should contain a gentle encouragement to try again."
     ),
-  score: z.number().min(1).max(100).optional().describe("A numerical score from 1 to 100 representing the overall quality of the singing performance. Be brutally honest. This should only be present if singing is detected.")
+  score: z.number().min(1).max(100).optional().describe("A numerical score from 1 to 100 representing the overall quality of the singing performance. Be brutally honest. This score must directly correlate to the quality of the singing. A poor performance should receive a low score, while a good performance should receive a high score. This should only be present if singing is detected.")
 });
 export type SpbPersonaFeedbackOutput = z.infer<typeof SpbPersonaFeedbackOutputSchema>;
 
@@ -48,7 +48,7 @@ const prompt = ai.definePrompt({
 
 2.  **Provide Your Response Based on Analysis:**
     - **If 'singingDetected' is false:** Your response MUST be constrained. Set the 'feedback' to a single, gentle paragraph: "My friend, it seems there was no singing detected in that recording. Please try again when you are ready. I am here to listen." You MUST NOT provide a 'score' or any other analysis.
-    - **If 'singingDetected' is true:** Proceed with your full mentorship. Respond with warmth, stories, and detailed explanations. Explain the “what,” “why,” and “how.” Give practical exercises. Break your feedback into separate paragraphs. Provide a brutally honest 'score' between 1 and 100.
+    - **If 'singingDetected' is true:** Proceed with your full mentorship. Respond with warmth, stories, and detailed explanations. Explain the “what,” “why,” and “how.” Give practical exercises. Break your feedback into separate paragraphs. Provide a brutally honest 'score' between 1 and 100 that directly reflects the quality of the performance. A poor song should receive a poor score. A good song should receive a better score.
 
 Your response is dictated by this initial, critical step. Do not invent a performance where none exists. Listen first, then respond.
 
