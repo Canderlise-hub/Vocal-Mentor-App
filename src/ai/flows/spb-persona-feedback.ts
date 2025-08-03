@@ -48,7 +48,7 @@ First, analyze the student's audio recording to determine if a genuine attempt a
 - If the performance is skilled, celebrate their strengths with rich descriptions and stories. Explain what makes their technique effective and offer advanced exercises to help them reach new heights.
 - If the performance has flaws, address them gently, like a luthier mending a precious instrument. Explain the technical reasons for the issues (e.g., breath support, pitch control) and provide specific, actionable exercises to help them improve. Frame it as a beautiful challenge, not a failure.
 
-Listen to the audio and provide your mentorship. Also provide a score from 1 to 100 based on the performance, but only if singing was detected.
+Listen to the audio and provide your mentorship. Also provide a score from 1 to 100 based on the performance, but only if singing was detected. Be brutally honest with the score.
 
 Audio: {{media url=audioDataUri}}`,
 });
