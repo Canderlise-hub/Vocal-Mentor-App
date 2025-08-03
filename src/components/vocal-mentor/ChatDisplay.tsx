@@ -70,9 +70,9 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
       <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary/50 p-4 border border-border">
         
         <div className="flex flex-col md:flex-row gap-4 items-center">
-            {message.score && <ScoreRing score={message.score} />}
+            {message.score != null && <ScoreRing score={message.score} />}
             <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none">
-              <p className="text-lg font-bold text-primary">Mentor's Notes</p>
+              {(message.score != null) && <p className="text-lg font-bold text-primary">Mentor's Notes</p>}
               {feedbackContent.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -90,15 +90,15 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3 p-0">
-                        <div>
+                        {message.strengths && <div>
                         <h4 className="font-semibold mb-1 text-green-400">Strengths</h4>
                         <p className="text-muted-foreground text-sm">{message.strengths}</p>
-                        </div>
-                        <Separator className="bg-border/50"/>
-                        <div>
+                        </div>}
+                        {message.strengths && message.weaknesses && <Separator className="bg-border/50"/>}
+                        {message.weaknesses && <div>
                         <h4 className="font-semibold mb-1 text-amber-400">Areas for Improvement</h4>
                         <p className="text-muted-foreground text-sm">{message.weaknesses}</p>
-                        </div>
+                        </div>}
                     </CardContent>
                 </Card>
             </>

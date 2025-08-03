@@ -10,9 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const welcomeMessage: ChatMessage = {
     role: 'assistant',
-    content: ["Alright, let's hear what you've got. Record your performance or upload an audio file. I'll give you my professional, unvarnished opinion."],
-    strengths: "I'll be listening for what you do well.",
-    weaknesses: "And I'll identify where you can improve.",
+    content: ["Alright, let's hear what you've got. Record your performance or upload an audio file. I'm ready to listen."],
 };
 
 export default function MentorPage() {
