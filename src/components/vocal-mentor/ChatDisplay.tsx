@@ -2,12 +2,13 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { Loader2, Mic, Sparkles, User, Bot, Star, Music } from 'lucide-react';
+import { Loader2, Mic, Sparkles, User, Bot, Star, Music, Ear } from 'lucide-react';
 import { AudioPlayer } from './AudioPlayer';
 
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'loading';
   content: string | string[]; // for user: audio data URI, for assistant: feedback text
+  analysis?: string;
   score?: number;
   strengths?: string;
   weaknesses?: string;
@@ -70,7 +71,17 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
         
         <div className="flex flex-col md:flex-row gap-4 items-center">
             {message.score != null && <ScoreRing score={message.score} />}
-            <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none">
+            <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none w-full">
+              {message.analysis && (
+                <>
+                  <div className="flex items-center gap-2 text-primary font-semibold">
+                    <Ear className="h-5 w-5" />
+                    <p>What I Heard</p>
+                  </div>
+                  <p className="text-muted-foreground italic">"{message.analysis}"</p>
+                  <Separator className="my-4" />
+                </>
+              )}
               {(message.score != null) && <p className="text-lg font-bold text-primary">Mentor's Notes</p>}
               {feedbackContent.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
