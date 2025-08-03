@@ -64,7 +64,6 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
   return (
     <div className="flex items-start gap-3 md:gap-4">
       <Avatar className="h-12 w-12 border-2 border-primary/50 shadow-lg">
-        <AvatarImage src="https://placehold.co/128x128.png" data-ai-hint="sound wave" alt="AI Mentor" />
         <AvatarFallback><Bot /></AvatarFallback>
       </Avatar>
       <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary/50 p-4 border border-border">
@@ -115,7 +114,6 @@ function UserMessage({ message }: { message: ChatMessage }) {
         <AudioPlayer src={Array.isArray(message.content) ? message.content[0] : message.content} />
       </div>
       <Avatar className="h-12 w-12 border shadow-inner bg-secondary flex-shrink-0">
-        <AvatarImage src="https://placehold.co/128x128.png" data-ai-hint="person singing" alt="User Submission"/>
         <AvatarFallback><Mic /></AvatarFallback>
       </Avatar>
     </div>
@@ -126,7 +124,6 @@ function LoadingMessage() {
     return (
         <div className="flex items-start gap-4">
             <Avatar className="h-12 w-12 border-2 border-primary/50 shadow-lg">
-                 <AvatarImage src="https://placehold.co/128x128.png" data-ai-hint="sound wave" alt="AI Mentor" />
                 <AvatarFallback><Bot /></AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-2 text-muted-foreground pt-2">
