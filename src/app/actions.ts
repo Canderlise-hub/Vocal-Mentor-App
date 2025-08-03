@@ -27,6 +27,7 @@ export async function getAiFeedback(input: { audioDataUri: string }) {
     return {
       success: true,
       feedback: personaFeedback.feedback,
+      score: personaFeedback.score,
       strengths: skillsSummary.strengths,
       weaknesses: skillsSummary.weaknesses,
     };

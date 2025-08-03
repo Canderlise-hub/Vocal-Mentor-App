@@ -8,12 +8,55 @@ import { AudioPlayer } from './AudioPlayer';
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'loading';
   content: string; // for user: audio data URI, for assistant: feedback text
+  score?: number;
   strengths?: string;
   weaknesses?: string;
 }
 
 interface ChatDisplayProps {
   messages: ChatMessage[];
+}
+
+function ScoreRing({ score }: { score: number }) {
+    const circumference = 2 * Math.PI * 45; // 2 * pi * radius
+    const strokeDashoffset = circumference - (score / 100) * circumference;
+
+    let scoreColor = 'text-green-400';
+    if (score < 50) scoreColor = 'text-red-400';
+    else if (score < 75) scoreColor = 'text-amber-400';
+
+    return (
+        <div className="relative h-24 w-24">
+            <svg className="absolute inset-0" viewBox="0 0 100 100">
+                <circle
+                    className="text-secondary"
+                    strokeWidth="10"
+                    stroke="currentColor"
+                    fill="transparent"
+                    r="45"
+                    cx="50"
+                    cy="50"
+                />
+                <circle
+                    className={scoreColor}
+                    strokeWidth="10"
+                    strokeDasharray={circumference}
+                    strokeDashoffset={strokeDashoffset}
+                    strokeLinecap="round"
+                    stroke="currentColor"
+                    fill="transparent"
+                    r="45"
+                    cx="50"
+                    cy="50"
+                    style={{ transform: 'rotate(-90deg)', transformOrigin: '50% 50%', transition: 'stroke-dashoffset 1s ease-out' }}
+                />
+            </svg>
+            <div className={`absolute inset-0 flex flex-col items-center justify-center ${scoreColor}`}>
+                <span className="text-3xl font-bold">{score}</span>
+                <span className="text-xs font-medium uppercase">Score</span>
+            </div>
+        </div>
+    );
 }
 
 function AssistantMessage({ message }: { message: ChatMessage }) {
@@ -24,7 +67,10 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
         <AvatarFallback><Bot /></AvatarFallback>
       </Avatar>
       <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary/50 p-4 border border-border">
-        <p className="font-bold text-primary">Mentor's Feedback</p>
+        <div className="flex justify-between items-start">
+            <p className="font-bold text-primary">Mentor's Feedback</p>
+            {message.score && <ScoreRing score={message.score} />}
+        </div>
         <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none space-y-4">
           <p>{message.content}</p>
           {(message.strengths || message.weaknesses) && (

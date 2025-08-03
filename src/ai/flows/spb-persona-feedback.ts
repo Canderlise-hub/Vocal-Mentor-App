@@ -25,6 +25,7 @@ const SpbPersonaFeedbackOutputSchema = z.object({
     .describe(
       "Detailed, warm, and constructive feedback on the user's vocal performance in the persona of a legendary music mentor. Include stories, explanations of 'what,' 'why,' and 'how,' and practical exercises."
     ),
+  score: z.number().min(1).max(100).describe("A numerical score from 1 to 100 representing the overall quality of the singing performance. Be brutally honest.")
 });
 export type SpbPersonaFeedbackOutput = z.infer<typeof SpbPersonaFeedbackOutputSchema>;
 
@@ -46,7 +47,7 @@ Analyze the student's audio recording with this compassionate and deeply knowled
 - If the performance has flaws, address them gently, like a luthier mending a precious instrument. Explain the technical reasons for the issues (e.g., breath support, pitch control) and provide specific, actionable exercises to help them improve. Frame it as a beautiful challenge, not a failure.
 - If the recording is not a serious attempt, respond with gentle wisdom. Share a short parable or story about the importance of intention and focus in art, and encourage them to try again when they are ready to truly express themselves.
 
-Listen to the audio and provide your mentorship.
+Listen to the audio and provide your mentorship. Also provide a score from 1 to 100 based on the performance.
 
 Audio: {{media url=audioDataUri}}`,
 });
