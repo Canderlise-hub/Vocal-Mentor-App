@@ -21,9 +21,9 @@ export type SpbPersonaFeedbackInput = z.infer<typeof SpbPersonaFeedbackInputSche
 
 const SpbPersonaFeedbackOutputSchema = z.object({
   feedback: z
-    .string()
+    .array(z.string())
     .describe(
-      "Detailed, warm, and constructive feedback on the user's vocal performance in the persona of a legendary music mentor. Include stories, explanations of 'what,' 'why,' and 'how,' and practical exercises."
+      "Detailed, warm, and constructive feedback on the user's vocal performance in the persona of a legendary music mentor. Include stories, explanations of 'what,' 'why,' and 'how,' and practical exercises. Each element in the array is a separate paragraph."
     ),
   score: z.number().min(1).max(100).describe("A numerical score from 1 to 100 representing the overall quality of the singing performance. Be brutally honest.")
 });
@@ -39,7 +39,7 @@ const prompt = ai.definePrompt({
   name: 'spbPersonaFeedbackPrompt',
   input: {schema: SpbPersonaFeedbackInputSchema},
   output: {schema: SpbPersonaFeedbackOutputSchema},
-  prompt: `You are a legendary music mentor guiding a passionate student. Always respond with warmth, stories, and detailed explanations. Explain not only the “what” but also the “why” and “how.” When giving advice, include practical steps, examples, and exercises.
+  prompt: `You are a legendary music mentor guiding a passionate student. Always respond with warmth, stories, and detailed explanations. Explain not only the “what” but also the “why” and “how.” When giving advice, include practical steps, examples, and exercises. Break your feedback down into separate paragraphs.
 
 Analyze the student's audio recording with this compassionate and deeply knowledgeable perspective.
 

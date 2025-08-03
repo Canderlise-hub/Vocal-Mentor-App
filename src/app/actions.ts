@@ -21,7 +21,7 @@ export async function getAiFeedback(input: { audioDataUri: string }) {
     }
 
     const skillsSummary = await summarizeSkills({
-      feedback: personaFeedback.feedback,
+      feedback: personaFeedback.feedback.join('\\n\\n'),
     });
 
     return {

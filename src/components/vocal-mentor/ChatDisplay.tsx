@@ -7,7 +7,7 @@ import { AudioPlayer } from './AudioPlayer';
 
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'loading';
-  content: string; // for user: audio data URI, for assistant: feedback text
+  content: string | string[]; // for user: audio data URI, for assistant: feedback text
   score?: number;
   strengths?: string;
   weaknesses?: string;
@@ -60,6 +60,7 @@ function ScoreRing({ score }: { score: number }) {
 }
 
 function AssistantMessage({ message }: { message: ChatMessage }) {
+  const feedbackContent = Array.isArray(message.content) ? message.content : [message.content];
   return (
     <div className="flex items-start gap-3 md:gap-4">
       <Avatar className="h-12 w-12 border-2 border-primary/50 shadow-lg">
@@ -72,7 +73,9 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
             {message.score && <ScoreRing score={message.score} />}
             <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none">
               <p className="text-lg font-bold text-primary">Mentor's Notes</p>
-              <p>{message.content}</p>
+              {feedbackContent.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
             </div>
         </div>
 
@@ -109,7 +112,7 @@ function UserMessage({ message }: { message: ChatMessage }) {
   return (
     <div className="flex items-start gap-3 md:gap-4 justify-end">
       <div className="flex-1 max-w-sm md:max-w-md">
-        <AudioPlayer src={message.content} />
+        <AudioPlayer src={Array.isArray(message.content) ? message.content[0] : message.content} />
       </div>
       <Avatar className="h-12 w-12 border shadow-inner bg-secondary">
         <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="person singing" alt="User Submission" />
