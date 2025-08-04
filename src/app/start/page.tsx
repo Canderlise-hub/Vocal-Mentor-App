@@ -50,8 +50,6 @@ export default function StartPage() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // Clear old session ID and store details for new session
-    sessionStorage.removeItem("vocalMentorSessionId");
     localStorage.setItem("vocalMentorUserDetails", JSON.stringify(values));
     router.push("/mentor");
   }
