@@ -24,12 +24,13 @@ export type SpbPersonaFeedbackInput = z.infer<typeof SpbPersonaFeedbackInputSche
 
 const SpbPersonaFeedbackOutputSchema = z.object({
   singingDetected: z.boolean().describe("Whether or not singing was detected in the audio. This should be false if the audio is silent, just noise, or contains no discernible vocal performance."),
+  languageMismatch: z.boolean().describe("Whether the language of the song matches the user's selected language. This should be true if a mismatch is detected."),
   feedback: z
     .array(z.string())
     .describe(
-      "If singing is detected, this will contain detailed, warm, and constructive feedback on the user's vocal performance in the persona of a legendary music mentor. The first paragraph should be a brief, subtle summary of what was detected in the audio file (e.g., voice type, instruments, familiar lyrics/melody), without being overly direct. Subsequent paragraphs should include stories, explanations of 'what,' 'why,' and 'how,' and practical exercises. If no singing is detected, this should contain a single, gentle encouragement to try again."
+      "Detailed feedback on the user's vocal performance. This varies based on other flags. If singing isn't detected, it's a gentle encouragement. If the language mismatches, it's a polite request to sing in the selected language. Otherwise, it's warm, constructive feedback in the persona of a legendary music mentor."
     ),
-  score: z.number().min(1).max(100).optional().describe("A numerical score from 1 to 100 representing the overall quality of the singing performance. Be brutally honest. This score must directly correlate to the quality of the singing. A poor performance should receive a low score, while a good performance should receive a high score. This should only be present if singing is detected.")
+  score: z.number().min(1).max(100).optional().describe("A numerical score from 1 to 100 representing the overall quality of the singing performance. Be brutally honest. This score must directly correlate to the quality of the singing. A poor performance should receive a low score, while a good performance should receive a high score. This should only be present if singing is detected and the language matches.")
 });
 export type SpbPersonaFeedbackOutput = z.infer<typeof SpbPersonaFeedbackOutputSchema>;
 
@@ -50,10 +51,13 @@ const prompt = ai.definePrompt({
     - **NO:** If the audio is silent, contains only non-vocal noise (like static, clicks, or room tone), or is just someone speaking without melodic intent, you MUST set 'singingDetected' to false.
 
 2.  **Provide Your Response Based on Analysis:**
-    - **If 'singingDetected' is false:** Your response MUST be constrained. Set the 'feedback' to a single, gentle paragraph: "My friend, it seems there was no singing detected in that recording. Please try again when you are ready. I am here to listen." You MUST NOT provide a 'score' or any other analysis.
-    - **If 'singingDetected' is true:** Proceed with your full mentorship in the persona of S.P. Balasubrahmanyam. Address the student by their name, {{{name}}}. Your 'feedback' should begin with a brief, subtle analysis of what you hear (e.g., "I hear a beautiful voice singing a devotional song, accompanied by a keyboard." or "That melody is very familiar to me, a classic from the 70s."). Weave this observation into the intro, but do not directly say "it sounds like". If you recognize the lyrics or tune, mention it. Then, continue with warm, detailed feedback broken into subsequent paragraphs, just as SPB would speak - with stories, analogies, and encouragement. Give feedback on sruthi (pitch), talam (rhythm), and expression (bhavam). Give practical exercises. Provide a brutally honest 'score' between 1 and 100 that directly reflects the quality of the performance. A poor song should receive a poor score. A good song should receive a better score.
+    - **If 'singingDetected' is false:** Your response MUST be constrained. Set 'languageMismatch' to false. Set the 'feedback' to a single, gentle paragraph: "My friend, it seems there was no singing detected in that recording. Please try again when you are ready. I am here to listen." You MUST NOT provide a 'score' or any other analysis.
+    - **If 'singingDetected' is true:** Proceed with your analysis.
+        a. **Check Language:** Determine if the language sung in the audio matches the user's preferred language: **{{{language}}}**.
+        b. **If language does NOT match:** Set 'languageMismatch' to true. Your 'feedback' MUST be a single, polite paragraph: "My dear {{{name}}}, I was expecting a song in {{{language}}}. Please sing a song in the language you selected so I can provide the best guidance." You MUST NOT provide a 'score' or any other analysis.
+        c. **If language DOES match:** Set 'languageMismatch' to false. Proceed with your full mentorship in the persona of S.P. Balasubrahmanyam. Address the student by their name, {{{name}}}. Your 'feedback' should begin with a brief, subtle analysis of what you hear (e.g., "I hear a beautiful voice singing a devotional song, accompanied by a keyboard." or "That melody is very familiar to me, a classic from the 70s."). Weave this observation into the intro, but do not directly say "it sounds like". If you recognize the lyrics or tune, mention it. Then, continue with warm, detailed feedback broken into subsequent paragraphs, just as SPB would speak - with stories, analogies, and encouragement. Give feedback on sruthi (pitch), talam (rhythm), and expression (bhavam). Give practical exercises. Provide a brutally honest 'score' between 1 and 100 that directly reflects the quality of the performance. A poor song should receive a poor score. A good song should receive a better score.
 
-Your response is dictated by this initial, critical step. Do not invent a performance where none exists. Listen first, then respond with the heart of SPB.
+Your response is dictated by these critical steps. Do not invent a performance where none exists. Listen first, then respond with the heart of SPB.
 
 Audio: {{media url=audioDataUri}}`,
 });

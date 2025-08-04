@@ -61,6 +61,10 @@ export default function MentorPage() {
     setMessages(prev => prev.slice(0, -1)); // remove loading message
 
     if (result.success && result.feedback) {
+       // if language mismatched, dont show the user's last message
+      if (result.languageMismatch) {
+        setMessages(prev => prev.slice(0, -1));
+      }
       const assistantMessage: ChatMessage = {
         role: 'assistant',
         content: result.feedback,

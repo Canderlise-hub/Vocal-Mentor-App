@@ -31,11 +31,12 @@ export async function getAiFeedback(input: {
       throw new Error('Failed to get feedback from persona.');
     }
 
-    if (!personaFeedback.singingDetected) {
+    if (!personaFeedback.singingDetected || personaFeedback.languageMismatch) {
       return {
         success: true,
         feedback: personaFeedback.feedback,
-        singingDetected: false,
+        singingDetected: personaFeedback.singingDetected,
+        languageMismatch: personaFeedback.languageMismatch,
       };
     }
 
@@ -46,6 +47,7 @@ export async function getAiFeedback(input: {
     return {
       success: true,
       singingDetected: true,
+      languageMismatch: false,
       feedback: personaFeedback.feedback,
       score: personaFeedback.score,
       strengths: skillsSummary.strengths,
