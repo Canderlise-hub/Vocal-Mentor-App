@@ -29,7 +29,7 @@ export default function MentorPage() {
             content: [`Welcome, ${parsedDetails.name}! I see you're ready to sing some ${parsedDetails.musicType} in ${parsedDetails.language}. I am ready to listen. Please record a raga or any song you like.`],
           },
         ]);
-        localStorage.removeItem('vocalMentorUserDetails'); // Clear after use
+        // Do not clear details, keep them for the session
       } else {
         router.push('/start');
       }
