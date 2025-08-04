@@ -19,7 +19,7 @@ export default function LandingPage() {
               <h1 className="text-2xl font-bold font-headline">Vocal Mentor</h1>
             </div>
             <Button asChild>
-              <Link href="/mentor">Get Feedback</Link>
+              <Link href="/start">Get Feedback</Link>
             </Button>
           </div>
         </div>
@@ -43,7 +43,7 @@ export default function LandingPage() {
             </p>
             <div className="animate-fade-in-up animation-delay-600">
               <Button size="lg" asChild className="rounded-full text-lg font-semibold shadow-lg shadow-primary/20 hover:scale-105 transition-transform duration-300">
-                <Link href="/mentor">
+                <Link href="/start">
                   Start Free Session
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
