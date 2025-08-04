@@ -6,14 +6,25 @@ import { z } from 'zod';
 
 const ActionInputSchema = z.object({
   audioDataUri: z.string(),
+  name: z.string(),
+  language: z.string(),
+  musicType: z.string(),
 });
 
-export async function getAiFeedback(input: { audioDataUri: string }) {
+export async function getAiFeedback(input: { 
+  audioDataUri: string;
+  name: string;
+  language: string;
+  musicType: string;
+ }) {
   try {
     const validatedInput = ActionInputSchema.parse(input);
 
     const personaFeedback = await spbPersonaFeedback({
       audioDataUri: validatedInput.audioDataUri,
+      name: validatedInput.name,
+      language: validatedInput.language,
+      musicType: validatedInput.musicType,
     });
 
     if (!personaFeedback.feedback) {
