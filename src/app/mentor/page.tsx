@@ -6,7 +6,7 @@ import { Header } from '@/components/vocal-mentor/Header';
 import { ChatDisplay, type ChatMessage } from '@/components/vocal-mentor/ChatDisplay';
 import { AudioInput } from '@/components/vocal-mentor/AudioInput';
 import { getAiFeedback } from '@/app/actions';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/components/ui/toast';
 import { useRouter } from 'next/navigation';
 
 export default function MentorPage() {
