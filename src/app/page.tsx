@@ -11,6 +11,14 @@ export default function LandingPage() {
       <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem]">
         <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,hsl(var(--primary)/.15),transparent)]"></div>
       </div>
+      
+      {/* Aurora Lights Animation */}
+      <div className="aurora-container">
+        <div className="aurora-dot"></div>
+        <div className="aurora-dot"></div>
+        <div className="aurora-dot"></div>
+      </div>
+
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
@@ -27,10 +35,6 @@ export default function LandingPage() {
 
       <main className="flex-1 flex items-center justify-center text-center p-4">
         <div className="relative max-w-5xl mx-auto">
-          <div className="absolute -top-40 -left-40 w-72 h-72 bg-primary/20 rounded-full filter blur-3xl opacity-40 animate-blob"></div>
-          <div className="absolute -bottom-40 -right-40 w-72 h-72 bg-accent/20 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
-          <div className="absolute -bottom-20 -left-20 w-56 h-56 bg-primary/10 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-4000"></div>
-          
           <div className="relative z-10 space-y-8">
             <div className="inline-block bg-secondary rounded-full px-4 py-2 text-sm animate-fade-in-down">
               <span className="font-semibold text-primary">AI-Powered</span> Vocal Feedback
@@ -58,30 +62,56 @@ export default function LandingPage() {
       </footer>
 
       <style jsx>{`
-        @keyframes blob {
-          0% {
-            transform: translate(0px, 0px) scale(1);
-          }
-          33% {
-            transform: translate(40px, -60px) scale(1.2);
-          }
-          66% {
-            transform: translate(-30px, 30px) scale(0.8);
-          }
-          100% {
-            transform: translate(0px, 0px) scale(1);
-          }
+        .aurora-container {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 0;
+          overflow: hidden;
+          pointer-events: none;
         }
-        .animate-blob {
-          animation: blob 10s infinite;
+
+        .aurora-dot {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          border-radius: 50%;
+          opacity: 0;
         }
-        .animation-delay-2000 {
-            animation-delay: 2s;
+
+        .aurora-dot:nth-child(1) {
+          top: 20%;
+          left: 30%;
+          animation: aurora 12s infinite linear;
+          box-shadow: 0 0 250px 100px hsla(var(--primary), 0.3);
         }
-        .animation-delay-4000 {
-            animation-delay: 4s;
+
+        .aurora-dot:nth-child(2) {
+          top: 50%;
+          left: 70%;
+          animation: aurora 14s infinite linear;
+          animation-delay: -2s;
+          box-shadow: 0 0 250px 100px hsla(var(--accent), 0.3);
         }
         
+        .aurora-dot:nth-child(3) {
+          top: 80%;
+          left: 40%;
+          animation: aurora 16s infinite linear;
+          animation-delay: -4s;
+          box-shadow: 0 0 250px 120px hsla(var(--primary), 0.2);
+        }
+
+        @keyframes aurora {
+          0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+          25% { transform: translate(100px, 80px) scale(1.2); opacity: 0.5; }
+          50% { transform: translate(-80px, -40px) scale(0.8); opacity: 0.4; }
+          75% { transform: translate(40px, 60px) scale(1.1); opacity: 0.6; }
+          100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+        }
+
         @keyframes fade-in-up {
           from {
             opacity: 0;
