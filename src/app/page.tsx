@@ -18,7 +18,7 @@ export default function LandingPage() {
               <Mic className="h-8 w-8 text-primary" />
               <h1 className="text-2xl font-bold font-headline">Vocal Mentor</h1>
             </div>
-            <Button asChild className="bg-gradient-to-r from-primary to-accent text-primary-foreground hover:opacity-90 transition-opacity">
+            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity">
               <Link href="/start">Get Feedback</Link>
             </Button>
           </div>
@@ -33,16 +33,16 @@ export default function LandingPage() {
           
           <div className="relative z-10 space-y-8">
             <div className="inline-block bg-secondary rounded-full px-4 py-2 text-sm animate-fade-in-down">
-              <span className="font-semibold text-gradient">AI-Powered</span> Vocal Feedback
+              <span className="font-semibold text-primary">AI-Powered</span> Vocal Feedback
             </div>
             <h2 className="text-5xl md:text-8xl font-extrabold font-headline leading-tight animate-fade-in-up tracking-tighter">
-              Find Your <span className="text-gradient">Voice.</span>
+              Find Your <span className="text-primary">Voice.</span>
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
               Drop a track or record on the spot. Get instant, expert AI feedback. Level up your vocals, no cap.
             </p>
             <div className="animate-fade-in-up animation-delay-600">
-              <Button size="lg" asChild className="rounded-full text-lg font-semibold shadow-lg shadow-primary/20 hover:scale-105 transition-transform duration-300 bg-gradient-to-r from-primary to-accent text-primary-foreground hover:opacity-90">
+              <Button size="lg" asChild className="rounded-full text-lg font-semibold shadow-lg shadow-primary/20 hover:scale-105 transition-transform duration-300 bg-primary text-primary-foreground hover:bg-primary/90">
                 <Link href="/start">
                   Start Free Session
                   <ArrowRight className="ml-2 h-5 w-5" />

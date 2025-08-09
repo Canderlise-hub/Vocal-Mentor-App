@@ -24,12 +24,6 @@ function ScoreRing({ score }: { score: number }) {
     return (
         <div className="relative h-28 w-28 flex-shrink-0">
             <svg className="absolute inset-0" viewBox="0 0 100 100">
-                <defs>
-                    <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="hsl(var(--primary))" />
-                        <stop offset="100%" stopColor="hsl(var(--accent))" />
-                    </linearGradient>
-                </defs>
                 <circle
                     className="text-secondary"
                     strokeWidth="10"
@@ -40,11 +34,12 @@ function ScoreRing({ score }: { score: number }) {
                     cy="50"
                 />
                 <circle
+                    className="text-primary"
                     strokeWidth="10"
                     strokeDasharray={circumference}
                     strokeDashoffset={strokeDashoffset}
                     strokeLinecap="round"
-                    stroke="url(#scoreGradient)"
+                    stroke="currentColor"
                     fill="transparent"
                     r="45"
                     cx="50"
@@ -52,7 +47,7 @@ function ScoreRing({ score }: { score: number }) {
                     style={{ transform: 'rotate(-90deg)', transformOrigin: '50% 50%', transition: 'stroke-dashoffset 1s ease-out' }}
                 />
             </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-gradient">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-primary">
                 <span className="text-4xl font-bold">{score}</span>
                 <span className="text-xs font-medium uppercase tracking-widest">Score</span>
             </div>
@@ -73,7 +68,7 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
         <div className="flex flex-col md:flex-row gap-4 items-center">
             {typeof message.score === 'number' && <ScoreRing score={message.score} />}
             <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none w-full">
-              {(typeof message.score === 'number') && <p className="text-lg font-bold text-gradient">Mentor's Notes</p>}
+              {(typeof message.score === 'number') && <p className="text-lg font-bold text-primary">Mentor's Notes</p>}
               {feedbackContent.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -85,7 +80,7 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
                 <Separator />
                 <Card className="bg-transparent border-0 shadow-none">
                     <CardHeader className="p-0 pb-3">
-                        <CardTitle className="text-base flex items-center gap-2 text-gradient">
+                        <CardTitle className="text-base flex items-center gap-2 text-primary">
                         <Sparkles className="h-5 w-5" />
                         Summary
                         </CardTitle>
