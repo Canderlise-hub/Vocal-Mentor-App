@@ -13,6 +13,7 @@ export default function MentorPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [userDetails, setUserDetails] = useState<{name: string, language: string, musicType: string} | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const { toast } = useToast();
   const router = useRouter();
@@ -39,13 +40,20 @@ export default function MentorPage() {
     }
   }, [router]);
 
+  useEffect(() => {
+    if (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Yikes, an Error!',
+        description: error,
+      });
+      setError(null); // Reset error after showing toast
+    }
+  }, [error, toast]);
+
   const handleAudioSubmit = async (audioDataUri: string) => {
     if (!userDetails) {
-        toast({
-            variant: 'destructive',
-            title: 'Oh no!',
-            description: 'Your user details are missing. Redirecting you to the start page.',
-        });
+        setError('Your user details are missing. Redirecting you to the start page.');
         router.push('/start');
         return;
     }
@@ -59,10 +67,10 @@ export default function MentorPage() {
     });
     
     setMessages((prev) => {
-      let newMessages = prev.slice(0, -1); // remove loading message
+      let newMessages = prev.filter(msg => msg.role !== 'loading'); // remove loading message
       if (result.success && result.feedback) {
         if (result.languageMismatch) {
-            newMessages = newMessages.slice(0, -1); // remove user message if lang mismatch
+            newMessages = newMessages.filter(msg => msg.role !== 'user'); // remove user message if lang mismatch
         }
         const assistantMessage: ChatMessage = {
           role: 'assistant',
@@ -73,13 +81,8 @@ export default function MentorPage() {
         };
         return [...newMessages, assistantMessage];
       } else {
-        newMessages = newMessages.slice(0, -1); // remove user message on failure
-        toast({
-            variant: 'destructive',
-            title: 'Yikes, an Error!',
-            description: result.error || 'Something went wrong. Try again in a bit.',
-        });
-        return newMessages;
+        setError(result.error || 'Something went wrong. Try again in a bit.');
+        return newMessages.filter(msg => msg.role !== 'user'); // remove user message on failure
       }
     });
 
