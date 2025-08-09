@@ -5,16 +5,15 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Mic } from 'lucide-react';
 import Link from 'next/link';
 import { TypewriterEffect } from '@/components/vocal-mentor/TypewriterEffect';
+import { AuroraBackground } from '@/components/vocal-mentor/AuroraBackground';
 
 export default function LandingPage() {
   const words = [
     {
       text: "Find",
-      className: "text-foreground",
     },
     {
       text: "Your",
-      className: "text-foreground",
     },
     {
       text: "Voice.",
@@ -23,11 +22,7 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="flex flex-col h-screen bg-background overflow-hidden">
-        <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem]">
-            <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,hsl(var(--primary)/.15),transparent)]"></div>
-        </div>
-
+    <AuroraBackground>
       <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
@@ -106,6 +101,6 @@ export default function LandingPage() {
             animation-delay: 0.6s;
         }
       `}</style>
-    </div>
+    </AuroraBackground>
   );
 }

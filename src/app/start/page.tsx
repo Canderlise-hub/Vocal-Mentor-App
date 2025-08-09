@@ -68,7 +68,7 @@ export default function StartPage() {
         <p className="text-muted-foreground">First, a few details to personalize your session.</p>
       </div>
 
-      <Card className="w-full max-w-md shadow-2xl shadow-primary/10 bg-background/95">
+      <Card className="w-full max-w-md shadow-2xl shadow-primary/10 bg-card/95">
         <CardHeader>
           <CardTitle>Your Details</CardTitle>
         </CardHeader>
