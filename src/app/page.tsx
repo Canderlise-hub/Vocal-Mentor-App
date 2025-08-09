@@ -11,9 +11,11 @@ export default function LandingPage() {
   const words = [
     {
       text: "Find",
+      className: "text-foreground",
     },
     {
       text: "Your",
+      className: "text-foreground",
     },
     {
       text: "Voice.",
@@ -28,7 +30,7 @@ export default function LandingPage() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
               <Mic className="h-8 w-8 text-primary" />
-              <h1 className="text-2xl font-bold font-headline">Vocal Mentor</h1>
+              <h1 className="text-2xl font-bold font-headline text-foreground">Vocal Mentor</h1>
             </div>
             <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity">
               <Link href="/start">Get Feedback</Link>
@@ -40,11 +42,11 @@ export default function LandingPage() {
       <main className="flex-1 flex items-center justify-center text-center p-4 relative z-10">
         <div className="relative max-w-5xl mx-auto">
           <div className="relative z-10 space-y-8">
-            <div className="inline-block bg-secondary rounded-full px-4 py-2 text-sm animate-fade-in-down">
+            <div className="inline-block bg-secondary rounded-full px-4 py-2 text-sm animate-fade-in-down text-foreground">
               <span className="font-semibold text-primary">AI-Powered</span> Vocal Feedback
             </div>
             
-            <TypewriterEffect words={words} className="text-5xl md:text-8xl font-extrabold font-headline leading-tight tracking-tighter" />
+            <TypewriterEffect words={words} className="text-6xl md:text-9xl font-extrabold font-headline leading-tight tracking-tighter" />
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
               Drop a track or record on the spot. Get instant, expert AI feedback. Level up your vocals, no cap.
