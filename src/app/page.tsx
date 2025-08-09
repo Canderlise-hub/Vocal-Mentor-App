@@ -28,7 +28,7 @@ export default function LandingPage() {
       <main className="flex-1 flex items-center justify-center text-center p-4">
         <div className="relative max-w-5xl mx-auto">
           <div className="absolute -top-40 -left-40 w-72 h-72 bg-primary/30 rounded-full filter blur-3xl opacity-40 animate-blob"></div>
-          <div className="absolute -bottom-40 -right-40 w-72 h-72 bg-red-500/30 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
+          <div className="absolute -bottom-40 -right-40 w-72 h-72 bg-yellow-500/30 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
           <div className="absolute -bottom-20 -left-20 w-56 h-56 bg-orange-500/30 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-4000"></div>
           
           <div className="relative z-10 space-y-8">
