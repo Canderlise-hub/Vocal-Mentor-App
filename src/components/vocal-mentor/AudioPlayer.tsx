@@ -75,7 +75,7 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
   };
 
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-secondary p-3 shadow-inner">
+    <div className="flex items-center gap-3 rounded-xl bg-secondary/50 p-3 shadow-inner">
       <audio ref={audioRef} src={src} preload="metadata"></audio>
       <Button onClick={togglePlayPause} variant="ghost" size="icon" className="h-9 w-9 flex-shrink-0 rounded-full bg-background/50 hover:bg-gradient-to-r from-primary/20 to-accent/20">
         {isPlaying ? <Pause className="h-4 w-4 text-gradient" /> : <Play className="h-4 w-4 text-gradient" />}
