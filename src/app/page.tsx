@@ -9,7 +9,7 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground overflow-hidden">
       <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem]">
-        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,#16a34a22,transparent)]"></div>
+        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,hsl(var(--primary)/.1),transparent)]"></div>
       </div>
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -27,9 +27,9 @@ export default function LandingPage() {
 
       <main className="flex-1 flex items-center justify-center text-center p-4">
         <div className="relative max-w-5xl mx-auto">
-          <div className="absolute -top-40 -left-40 w-72 h-72 bg-primary/30 rounded-full filter blur-3xl opacity-40 animate-blob"></div>
-          <div className="absolute -bottom-40 -right-40 w-72 h-72 bg-accent/30 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
-          <div className="absolute -bottom-20 -left-20 w-56 h-56 bg-primary/20 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-4000"></div>
+          <div className="absolute -top-40 -left-40 w-72 h-72 bg-primary/20 rounded-full filter blur-3xl opacity-40 animate-blob"></div>
+          <div className="absolute -bottom-40 -right-40 w-72 h-72 bg-accent/20 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
+          <div className="absolute -bottom-20 -left-20 w-56 h-56 bg-primary/10 rounded-full filter blur-3xl opacity-40 animate-blob animation-delay-4000"></div>
           
           <div className="relative z-10 space-y-8">
             <div className="inline-block bg-secondary rounded-full px-4 py-2 text-sm animate-fade-in-down">
