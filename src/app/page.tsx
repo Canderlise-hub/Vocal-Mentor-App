@@ -5,8 +5,22 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Mic } from 'lucide-react';
 import Link from 'next/link';
 import { AuroraBackground } from '@/components/vocal-mentor/AuroraBackground';
+import { TypewriterEffect } from '@/components/vocal-mentor/TypewriterEffect';
 
 export default function LandingPage() {
+  const words = [
+    {
+      text: "Find",
+    },
+    {
+      text: "Your",
+    },
+    {
+      text: "Voice.",
+      className: "text-gradient",
+    },
+  ];
+
   return (
     <AuroraBackground>
       <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm">
@@ -29,9 +43,9 @@ export default function LandingPage() {
             <div className="inline-block bg-secondary rounded-full px-4 py-2 text-sm animate-fade-in-down">
               <span className="font-semibold text-primary">AI-Powered</span> Vocal Feedback
             </div>
-            <h2 className="text-5xl md:text-8xl font-extrabold font-headline leading-tight animate-fade-in-up tracking-tighter">
-              Find Your <span className="text-gradient">Voice.</span>
-            </h2>
+            
+            <TypewriterEffect words={words} className="text-5xl md:text-8xl font-extrabold font-headline leading-tight tracking-tighter" />
+
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
               Drop a track or record on the spot. Get instant, expert AI feedback. Level up your vocals, no cap.
             </p>
