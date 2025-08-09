@@ -135,7 +135,7 @@ export default function StartPage() {
                 </Button>
               </form>
             </Form>
-          </C>
+          </CardContent>
         </Card>
       </BackgroundGradient>
     </div>
