@@ -4,7 +4,6 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Mic } from 'lucide-react';
 import Link from 'next/link';
-import { AuroraBackground } from '@/components/vocal-mentor/AuroraBackground';
 import { TypewriterEffect } from '@/components/vocal-mentor/TypewriterEffect';
 
 export default function LandingPage() {
@@ -24,7 +23,11 @@ export default function LandingPage() {
   ];
 
   return (
-    <AuroraBackground>
+    <div className="flex flex-col h-screen bg-background overflow-hidden">
+        <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem]">
+            <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,hsl(var(--primary)/.15),transparent)]"></div>
+        </div>
+
       <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
@@ -39,7 +42,7 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <main className="flex-1 flex items-center justify-center text-center p-4 relative z-10">
+      <main className="flex-1 flex flex-col items-center justify-center text-center p-4 relative z-10">
         <div className="relative max-w-5xl mx-auto">
           <div className="relative z-10 space-y-8">
             <div className="inline-block bg-secondary rounded-full px-4 py-2 text-sm animate-fade-in-down text-foreground">
@@ -103,6 +106,6 @@ export default function LandingPage() {
             animation-delay: 0.6s;
         }
       `}</style>
-    </AuroraBackground>
+    </div>
   );
 }
