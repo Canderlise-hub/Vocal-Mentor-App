@@ -19,7 +19,7 @@ export default function LandingPage() {
     },
     {
       text: "Voice.",
-      className: "text-gradient",
+      className: "text-accent",
     },
   ];
 
@@ -68,12 +68,6 @@ export default function LandingPage() {
       </footer>
 
       <style jsx>{`
-        .text-gradient {
-          background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--accent)));
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-        }
-
         @keyframes fade-in-up {
           from {
             opacity: 0;
