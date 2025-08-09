@@ -124,7 +124,7 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
             <StopCircle />
           </Button>
         ) : (
-          <Button onClick={handleSubmit} disabled={!audioURL || isLoading} size="icon" className="rounded-full bg-primary hover:bg-primary/90">
+          <Button onClick={handleSubmit} disabled={!audioURL || isLoading} size="icon" className="rounded-full bg-gradient-to-br from-primary to-accent hover:opacity-90 transition-opacity">
             {isLoading ? <Loader2 className="animate-spin" /> : <Send />}
           </Button>
         )}

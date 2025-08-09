@@ -2,14 +2,14 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Mic, Waves } from 'lucide-react';
+import { ArrowRight, Mic } from 'lucide-react';
 import Link from 'next/link';
 
 export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground overflow-hidden">
       <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem]">
-        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,hsl(var(--primary)/.1),transparent)]"></div>
+        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,hsl(var(--primary)/.15),transparent)]"></div>
       </div>
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,7 +18,7 @@ export default function LandingPage() {
               <Mic className="h-8 w-8 text-primary" />
               <h1 className="text-2xl font-bold font-headline">Vocal Mentor</h1>
             </div>
-            <Button asChild>
+            <Button asChild className="bg-gradient-to-r from-primary to-accent text-primary-foreground hover:opacity-90 transition-opacity">
               <Link href="/start">Get Feedback</Link>
             </Button>
           </div>
@@ -33,16 +33,16 @@ export default function LandingPage() {
           
           <div className="relative z-10 space-y-8">
             <div className="inline-block bg-secondary rounded-full px-4 py-2 text-sm animate-fade-in-down">
-              <span className="font-semibold text-primary">AI-Powered</span> Vocal Feedback
+              <span className="font-semibold text-gradient">AI-Powered</span> Vocal Feedback
             </div>
             <h2 className="text-5xl md:text-8xl font-extrabold font-headline leading-tight animate-fade-in-up tracking-tighter">
-              Find Your <span className="text-primary tracking-normal">Voice.</span>
+              Find Your <span className="text-gradient">Voice.</span>
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
               Drop a track or record on the spot. Get instant, expert AI feedback. Level up your vocals, no cap.
             </p>
             <div className="animate-fade-in-up animation-delay-600">
-              <Button size="lg" asChild className="rounded-full text-lg font-semibold shadow-lg shadow-primary/20 hover:scale-105 transition-transform duration-300">
+              <Button size="lg" asChild className="rounded-full text-lg font-semibold shadow-lg shadow-primary/20 hover:scale-105 transition-transform duration-300 bg-gradient-to-r from-primary to-accent text-primary-foreground hover:opacity-90">
                 <Link href="/start">
                   Start Free Session
                   <ArrowRight className="ml-2 h-5 w-5" />

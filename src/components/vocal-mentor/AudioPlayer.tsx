@@ -77,8 +77,8 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
   return (
     <div className="flex items-center gap-3 rounded-xl bg-secondary p-3 shadow-inner">
       <audio ref={audioRef} src={src} preload="metadata"></audio>
-      <Button onClick={togglePlayPause} variant="ghost" size="icon" className="h-9 w-9 flex-shrink-0 rounded-full bg-background/50 hover:bg-primary/20">
-        {isPlaying ? <Pause className="h-4 w-4 text-primary" /> : <Play className="h-4 w-4 text-primary" />}
+      <Button onClick={togglePlayPause} variant="ghost" size="icon" className="h-9 w-9 flex-shrink-0 rounded-full bg-background/50 hover:bg-gradient-to-r from-primary/20 to-accent/20">
+        {isPlaying ? <Pause className="h-4 w-4 text-gradient" /> : <Play className="h-4 w-4 text-gradient" />}
       </Button>
       <div 
         ref={progressBarRef}
@@ -86,10 +86,10 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
         className="relative h-1.5 flex-grow bg-background/50 rounded-full cursor-pointer group"
       >
         <div
-          className="absolute h-1.5 bg-primary rounded-full"
+          className="absolute h-1.5 bg-gradient-to-r from-primary to-accent rounded-full"
           style={{ width: `${(currentTime / duration) * 100 || 0}%` }}
         >
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full bg-accent opacity-0 group-hover:opacity-100 transition-opacity"></div>
         </div>
       </div>
       <span className="text-xs text-muted-foreground w-20 text-center font-mono">{formatTime(currentTime)}/{formatTime(duration)}</span>
