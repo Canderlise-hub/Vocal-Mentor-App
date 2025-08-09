@@ -69,8 +69,8 @@ export default function StartPage() {
         <p className="text-muted-foreground">First, a few details to personalize your session.</p>
       </div>
 
-      <BackgroundGradient containerClassName="w-full max-w-md" className="rounded-[22px]">
-        <Card className="w-full max-w-md shadow-2xl shadow-primary/10 bg-background/95">
+      <BackgroundGradient containerClassName="w-full max-w-md rounded-[22px]">
+        <Card className="w-full max-w-md shadow-2xl shadow-primary/10 bg-background/95 border-0">
           <CardHeader>
             <CardTitle>Your Details</CardTitle>
           </CardHeader>
@@ -135,7 +135,7 @@ export default function StartPage() {
                 </Button>
               </form>
             </Form>
-          </CardContent>
+          </C>
         </Card>
       </BackgroundGradient>
     </div>
