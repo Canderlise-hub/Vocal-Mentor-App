@@ -26,7 +26,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mic } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { BackgroundGradient } from "@/components/vocal-mentor/BackgroundGradient";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -69,75 +68,73 @@ export default function StartPage() {
         <p className="text-muted-foreground">First, a few details to personalize your session.</p>
       </div>
 
-      <BackgroundGradient containerClassName="w-full max-w-md rounded-[22px]">
-        <Card className="w-full max-w-md shadow-2xl shadow-primary/10 bg-background/95 border-0">
-          <CardHeader>
-            <CardTitle>Your Details</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Name</FormLabel>
+      <Card className="w-full max-w-md shadow-2xl shadow-primary/10 bg-background/95">
+        <CardHeader>
+          <CardTitle>Your Details</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Name</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. S. Janaki" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="language"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Language</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <Input placeholder="e.g. S. Janaki" {...field} />
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a language" />
+                        </SelectTrigger>
                       </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="language"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Language</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select a language" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="Tamil">Tamil</SelectItem>
-                          <SelectItem value="Telugu">Telugu</SelectItem>
-                          <SelectItem value="Kannada">Kannada</SelectItem>
-                          <SelectItem value="Malayalam">Malayalam</SelectItem>
-                          <SelectItem value="Hindi">Hindi</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="musicType"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Type of Music</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g. Carnatic, Film Song, Devotional" {...field} />
-                      </FormControl>
-                      <FormDescription>
-                        What kind of song will you be singing?
-                      </FormDescription>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground hover:opacity-90 transition-opacity">
-                  Start Session
-                </Button>
-              </form>
-            </Form>
-          </CardContent>
-        </Card>
-      </BackgroundGradient>
+                      <SelectContent>
+                        <SelectItem value="Tamil">Tamil</SelectItem>
+                        <SelectItem value="Telugu">Telugu</SelectItem>
+                        <SelectItem value="Kannada">Kannada</SelectItem>
+                        <SelectItem value="Malayalam">Malayalam</SelectItem>
+                        <SelectItem value="Hindi">Hindi</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="musicType"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Type of Music</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. Carnatic, Film Song, Devotional" {...field} />
+                    </FormControl>
+                    <FormDescription>
+                      What kind of song will you be singing?
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground hover:opacity-90 transition-opacity">
+                Start Session
+              </Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
     </div>
   );
 }
