@@ -8,18 +8,18 @@ import Link from 'next/link';
 export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground overflow-hidden">
-      <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem]">
-        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,hsl(var(--primary)/.15),transparent)]"></div>
-      </div>
-      
+      {/* Background Grid */}
+      <div className="absolute inset-0 -z-20 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+
       {/* Aurora Lights Animation */}
       <div className="aurora-container">
         <div className="aurora-dot"></div>
         <div className="aurora-dot"></div>
         <div className="aurora-dot"></div>
+        <div className="aurora-dot"></div>
       </div>
 
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
@@ -40,7 +40,7 @@ export default function LandingPage() {
               <span className="font-semibold text-primary">AI-Powered</span> Vocal Feedback
             </div>
             <h2 className="text-5xl md:text-8xl font-extrabold font-headline leading-tight animate-fade-in-up tracking-tighter">
-              Find Your <span className="text-primary">Voice.</span>
+              Find Your <span className="text-gradient">Voice.</span>
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
               Drop a track or record on the spot. Get instant, expert AI feedback. Level up your vocals, no cap.
@@ -62,54 +62,70 @@ export default function LandingPage() {
       </footer>
 
       <style jsx>{`
+        .text-gradient {
+          background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--accent)));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+
         .aurora-container {
           position: absolute;
           top: 0;
           left: 0;
           width: 100%;
           height: 100%;
-          z-index: 0;
+          z-index: -10;
           overflow: hidden;
           pointer-events: none;
         }
 
         .aurora-dot {
           position: absolute;
-          width: 1px;
-          height: 1px;
           border-radius: 50%;
           opacity: 0;
+          will-change: transform, opacity;
         }
 
         .aurora-dot:nth-child(1) {
-          top: 20%;
-          left: 30%;
-          animation: aurora 12s infinite linear;
-          box-shadow: 0 0 250px 100px hsla(var(--primary), 0.3);
+          top: 10%;
+          left: 15%;
+          width: 300px;
+          height: 300px;
+          background-color: hsla(var(--primary), 0.3);
+          animation: aurora 15s infinite alternate ease-in-out;
         }
 
         .aurora-dot:nth-child(2) {
-          top: 50%;
-          left: 70%;
-          animation: aurora 14s infinite linear;
-          animation-delay: -2s;
-          box-shadow: 0 0 250px 100px hsla(var(--accent), 0.3);
+          top: 40%;
+          left: 60%;
+          width: 400px;
+          height: 400px;
+          background-color: hsla(var(--accent), 0.3);
+          animation: aurora 18s infinite alternate ease-in-out -4s;
         }
         
         .aurora-dot:nth-child(3) {
-          top: 80%;
-          left: 40%;
-          animation: aurora 16s infinite linear;
-          animation-delay: -4s;
-          box-shadow: 0 0 250px 120px hsla(var(--primary), 0.2);
+          top: 70%;
+          left: 20%;
+          width: 250px;
+          height: 250px;
+          background-color: hsla(var(--primary), 0.2);
+          animation: aurora 20s infinite alternate ease-in-out -8s;
+        }
+        
+        .aurora-dot:nth-child(4) {
+          top: 5%;
+          left: 80%;
+          width: 200px;
+          height: 200px;
+          background-color: hsla(var(--accent), 0.2);
+          animation: aurora 22s infinite alternate ease-in-out -12s;
         }
 
         @keyframes aurora {
-          0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-          25% { transform: translate(100px, 80px) scale(1.2); opacity: 0.5; }
-          50% { transform: translate(-80px, -40px) scale(0.8); opacity: 0.4; }
-          75% { transform: translate(40px, 60px) scale(1.1); opacity: 0.6; }
-          100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+          0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.1; filter: blur(20px); }
+          50% { transform: translate(100px, -50px) scale(1.5) rotate(180deg); opacity: 0.4; filter: blur(40px); }
+          100% { transform: translate(-100px, 50px) scale(1) rotate(360deg); opacity: 0.1; filter: blur(20px); }
         }
 
         @keyframes fade-in-up {
