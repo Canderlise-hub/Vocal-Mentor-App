@@ -46,7 +46,7 @@ export default function LandingPage() {
               <span className="font-semibold text-primary">AI-Powered</span> Vocal Feedback
             </div>
             
-            <TypewriterEffect words={words} className="text-6xl md:text-9xl font-extrabold font-headline leading-tight tracking-tighter" />
+            <TypewriterEffect words={words} className="text-6xl md:text-8xl font-extrabold font-headline leading-tight tracking-tighter" />
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
               Drop a track or record on the spot. Get instant, expert AI feedback. Level up your vocals, no cap.
