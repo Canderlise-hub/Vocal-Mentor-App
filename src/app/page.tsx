@@ -6,6 +6,7 @@ import { ArrowRight, Mic } from 'lucide-react';
 import Link from 'next/link';
 import { TypewriterEffect } from '@/components/vocal-mentor/TypewriterEffect';
 import { AuroraBackground } from '@/components/vocal-mentor/AuroraBackground';
+import { ThemeToggle } from '@/components/vocal-mentor/ThemeToggle';
 
 export default function LandingPage() {
   const words = [
@@ -30,9 +31,12 @@ export default function LandingPage() {
               <Mic className="h-8 w-8 text-primary" />
               <h1 className="text-2xl font-bold font-headline text-foreground">Vocal Mentor</h1>
             </div>
-            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity">
-              <Link href="/start">Get Feedback</Link>
-            </Button>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity">
+                <Link href="/start">Get Feedback</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </header>
