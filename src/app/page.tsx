@@ -29,7 +29,6 @@ export default function LandingPage() {
 
   return (
     <WavyBackground 
-      className="max-w-4xl mx-auto"
       colors={theme === 'dark' ? darkColors : lightColors}
       backgroundFill={theme === 'dark' ? 'hsl(220 20% 5%)' : 'hsl(220 20% 98%)'}
     >
@@ -43,7 +42,7 @@ export default function LandingPage() {
             <div className="flex items-center gap-2">
               <ThemeToggle />
               <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity">
-                <Link href="/start">Get Feedback</Link>
+                <Link href="/rules">Get Feedback</Link>
               </Button>
             </div>
           </div>
@@ -64,7 +63,7 @@ export default function LandingPage() {
             </p>
             <div className="animate-fade-in-up animation-delay-600">
               <Button size="lg" asChild className="rounded-full text-lg font-semibold shadow-lg shadow-primary/20 hover:scale-105 transition-transform duration-300 bg-primary text-primary-foreground hover:bg-primary/90">
-                <Link href="/start">
+                <Link href="/rules">
                   Start Free Session
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
