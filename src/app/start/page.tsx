@@ -31,11 +31,8 @@ const formSchema = z.object({
   name: z.string().min(2, {
     message: "Name must be at least 2 characters.",
   }),
-  language: z.string({
-    required_error: "Please select a language.",
-  }),
-  musicType: z.string().min(2, {
-    message: "Music type must be at least 2 characters.",
+  musicType: z.string({
+    required_error: "Please select a type of music.",
   }),
 });
 
@@ -45,7 +42,6 @@ export default function StartPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
-      musicType: "",
     },
   });
 
@@ -90,37 +86,21 @@ export default function StartPage() {
               />
               <FormField
                 control={form.control}
-                name="language"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Language</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a language" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="Tamil">Tamil</SelectItem>
-                        <SelectItem value="Telugu">Telugu</SelectItem>
-                        <SelectItem value="Kannada">Kannada</SelectItem>
-                        <SelectItem value="Malayalam">Malayalam</SelectItem>
-                        <SelectItem value="Hindi">Hindi</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
                 name="musicType"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Type of Music</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g. Carnatic, Film Song, Devotional" {...field} />
-                    </FormControl>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a music type" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="Carnatic">Carnatic</SelectItem>
+                        <SelectItem value="Hindustani">Hindustani</SelectItem>
+                      </SelectContent>
+                    </Select>
                     <FormDescription>
                       What kind of song will you be singing?
                     </FormDescription>

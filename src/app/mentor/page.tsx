@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation';
 export default function MentorPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [userDetails, setUserDetails] = useState<{name: string, language: string, musicType: string} | null>(null);
+  const [userDetails, setUserDetails] = useState<{name: string, musicType: string} | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const { toast } = useToast();
@@ -27,7 +27,7 @@ export default function MentorPage() {
         setMessages([
           {
             role: 'assistant',
-            content: [`Welcome, ${parsedDetails.name}! I see you're ready to sing some ${parsedDetails.musicType} in ${parsedDetails.language}. I am ready to listen. Please record a raga or any song you like.`],
+            content: [`Welcome, ${parsedDetails.name}! I see you're ready to sing some ${parsedDetails.musicType}. I am ready to listen. Please record a raga or any song you like.`],
           },
         ]);
         // Do not clear details, keep them for the session

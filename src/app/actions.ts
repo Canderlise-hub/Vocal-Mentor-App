@@ -7,14 +7,14 @@ import { z } from 'zod';
 const ActionInputSchema = z.object({
   audioDataUri: z.string(),
   name: z.string(),
-  language: z.string(),
+  // language: z.string(), // Language is now defaulted
   musicType: z.string(),
 });
 
 export async function getAiFeedback(input: { 
   audioDataUri: string;
   name: string;
-  language: string;
+  // language: string;
   musicType: string;
  }) {
   try {
@@ -23,7 +23,7 @@ export async function getAiFeedback(input: {
     const personaFeedback = await spbPersonaFeedback({
       audioDataUri: validatedInput.audioDataUri,
       name: validatedInput.name,
-      language: validatedInput.language,
+      language: "Hindi", // Default language to Hindi
       musicType: validatedInput.musicType,
     });
 
@@ -34,7 +34,7 @@ export async function getAiFeedback(input: {
     if (!personaFeedback.singingDetected || personaFeedback.languageMismatch) {
       return {
         success: true,
-        feedback: personaFeedback.feedback,
+        feedback: personafeedback.feedback,
         singingDetected: personaFeedback.singingDetected,
         languageMismatch: personaFeedback.languageMismatch,
       };
