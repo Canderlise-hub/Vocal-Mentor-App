@@ -5,10 +5,12 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Mic } from 'lucide-react';
 import Link from 'next/link';
 import { TypewriterEffect } from '@/components/vocal-mentor/TypewriterEffect';
-import { AuroraBackground } from '@/components/vocal-mentor/AuroraBackground';
 import { ThemeToggle } from '@/components/vocal-mentor/ThemeToggle';
+import { WavyBackground } from '@/components/vocal-mentor/WavyBackground';
+import { useTheme } from 'next-themes';
 
 export default function LandingPage() {
+  const { theme } = useTheme();
   const words = [
     {
       text: "Find",
@@ -22,9 +24,16 @@ export default function LandingPage() {
     },
   ];
 
+  const lightColors = ["#3b82f6", "#8b5cf6", "#a855f7"];
+  const darkColors = ["#22d3ee", "#818cf8", "#c084fc"];
+
   return (
-    <AuroraBackground>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm">
+    <WavyBackground 
+      className="max-w-4xl mx-auto pb-40"
+      colors={theme === 'dark' ? darkColors : lightColors}
+      backgroundFill={theme === 'dark' ? 'hsl(220 20% 5%)' : 'hsl(220 20% 98%)'}
+    >
+      <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
@@ -105,6 +114,6 @@ export default function LandingPage() {
             animation-delay: 0.6s;
         }
       `}</style>
-    </AuroraBackground>
+    </WavyBackground>
   );
 }

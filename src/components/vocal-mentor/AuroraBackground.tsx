@@ -15,9 +15,9 @@ export const AuroraBackground = ({
   ...props
 }: AuroraBackgroundProps) => {
   return (
-    <div
+    <main
       className={cn(
-        "relative flex flex-col h-[100vh] items-center justify-center bg-background text-foreground",
+        "relative flex flex-col h-[100vh] items-center justify-center bg-background text-foreground transition-bg",
         className
       )}
       {...props}
@@ -52,6 +52,6 @@ export const AuroraBackground = ({
         ></div>
       </div>
       {children}
-    </div>
+    </main>
   );
 };
