@@ -27,7 +27,7 @@ export default function MentorPage() {
         setMessages([
           {
             role: 'assistant',
-            content: [`Welcome, ${parsedDetails.name}! I see you're ready to sing some ${parsedDetails.musicType}. I am ready to listen. Please record a raga or any song you like.`],
+            content: [`Welcome, ${parsedDetails.name}! I’m excited to hear your ${parsedDetails.musicType}. Whenever you’re ready, record a raga or any song of your choice — and I’ll be listening closely to give you thoughtful feedback.`],
           },
         ]);
         // Do not clear details, keep them for the session
