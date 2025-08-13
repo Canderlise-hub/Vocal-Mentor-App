@@ -24,8 +24,8 @@ export default function LandingPage() {
     },
   ];
 
-  const lightColors = ["#3b82f6", "#8b5cf6", "#a855f7"];
-  const darkColors = ["#22d3ee", "#818cf8", "#c084fc"];
+  const lightColors = ["hsl(220, 90%, 60%)", "hsl(260, 90%, 65%)", "hsl(220, 10%, 90%)"];
+  const darkColors = ["hsl(220, 90%, 55%)", "hsl(260, 90%, 60%)", "hsl(220, 20%, 15%)"];
 
   return (
     <WavyBackground 
