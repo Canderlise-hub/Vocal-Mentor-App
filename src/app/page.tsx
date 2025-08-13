@@ -29,7 +29,7 @@ export default function LandingPage() {
 
   return (
     <WavyBackground 
-      className="max-w-4xl mx-auto pb-40"
+      className="max-w-4xl mx-auto"
       colors={theme === 'dark' ? darkColors : lightColors}
       backgroundFill={theme === 'dark' ? 'hsl(220 20% 5%)' : 'hsl(220 20% 98%)'}
     >
@@ -74,7 +74,7 @@ export default function LandingPage() {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-muted-foreground text-sm relative z-10">
+      <footer className="fixed bottom-0 left-0 right-0 p-4 text-center text-muted-foreground text-sm z-10">
         <p>&copy; {new Date().getFullYear()} Vocal Mentor. Drop the mic.</p>
       </footer>
 
