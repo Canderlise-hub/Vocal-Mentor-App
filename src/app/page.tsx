@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Mic } from 'lucide-react';
 import Link from 'next/link';
 import { TypewriterEffect } from '@/components/vocal-mentor/TypewriterEffect';
-import { ThemeToggle } from '@/components/vocal-mentor/ThemeToggle';
 import { WavyBackground } from '@/components/vocal-mentor/WavyBackground';
 import { useTheme } from 'next-themes';
 
@@ -40,7 +39,6 @@ export default function LandingPage() {
               <h1 className="text-2xl font-bold font-headline text-foreground">Vocal Mentor</h1>
             </div>
             <div className="flex items-center gap-2">
-              <ThemeToggle />
               <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity">
                 <Link href="/rules">Get Feedback</Link>
               </Button>
