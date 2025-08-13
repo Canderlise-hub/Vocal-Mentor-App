@@ -69,9 +69,6 @@ export default function MentorPage() {
     setMessages((prev) => {
       let newMessages = prev.filter(msg => msg.role !== 'loading'); // remove loading message
       if (result.success && result.feedback) {
-        if (result.languageMismatch) {
-            newMessages = newMessages.filter(msg => msg.role !== 'user'); // remove user message if lang mismatch
-        }
         const assistantMessage: ChatMessage = {
           role: 'assistant',
           content: result.feedback,

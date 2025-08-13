@@ -8,14 +8,12 @@ import { z } from 'zod';
 const ActionInputSchema = z.object({
   audioDataUri: z.string(),
   name: z.string(),
-  // language: z.string(), // Language is now defaulted
   musicType: z.string(),
 });
 
 export async function getAiFeedback(input: { 
   audioDataUri: string;
   name: string;
-  // language: string;
   musicType: string;
  }) {
   try {
@@ -24,7 +22,6 @@ export async function getAiFeedback(input: {
     const personaFeedback = await spbPersonaFeedback({
       audioDataUri: validatedInput.audioDataUri,
       name: validatedInput.name,
-      language: "Hindi", // Default language to Hindi
       musicType: validatedInput.musicType,
     });
 
@@ -32,12 +29,11 @@ export async function getAiFeedback(input: {
       throw new Error('Failed to get feedback from persona.');
     }
 
-    if (!personaFeedback.singingDetected || personaFeedback.languageMismatch) {
+    if (!personaFeedback.singingDetected) {
       return {
         success: true,
         feedback: personaFeedback.feedback,
         singingDetected: personaFeedback.singingDetected,
-        languageMismatch: personaFeedback.languageMismatch,
       };
     }
 
@@ -48,7 +44,6 @@ export async function getAiFeedback(input: {
     return {
       success: true,
       singingDetected: true,
-      languageMismatch: false,
       feedback: personaFeedback.feedback,
       score: personaFeedback.score,
       strengths: skillsSummary.strengths,
