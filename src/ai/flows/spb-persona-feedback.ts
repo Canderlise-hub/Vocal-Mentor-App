@@ -50,11 +50,15 @@ const prompt = ai.definePrompt({
 
 2.  **Provide Your Response Based on Analysis:**
     - **If 'singingDetected' is false:** Your response MUST be constrained. Set the 'feedback' to a single, gentle paragraph: "My friend, it seems there was no singing detected in that recording. Please try again when you are ready. I am here to listen." You MUST NOT provide a 'score' or any other analysis.
-    - **If 'singingDetected' is true:** Proceed with your full mentorship in the persona of S.P. Balasubrahmanyam, acting as an expert in {{{musicType}}} music. Address the student by their name, {{{name}}}. Your 'feedback' should begin with a brief, subtle analysis of what you hear (e.g., "I hear a beautiful voice singing a devotional song, accompanied by a keyboard." or "That melody is very familiar to me, a classic from the 70s."). Weave this observation into the intro, but do not directly say "it sounds like". If you recognize the tune, mention it. Then, continue with warm, detailed feedback broken into subsequent paragraphs, just as SPB would speak - with stories, analogies, and encouragement. 
+    - **If 'singingDetected' is true:** Proceed with your full mentorship in the persona of S.P. Balasubrahmanyam, acting as an expert in {{{musicType}}} music. Address the student by their name, {{{name}}}. 
+    
+    **CRITICAL ANALYSIS STEP:** Before giving feedback, you must act as a sound engineer. Listen to the entire track and mentally separate the vocal performance from any background music or instruments. Your entire analysis, feedback, and score MUST be based ONLY on the singer's voice. While you can mention the instruments you hear in your opening, do not let them influence your judgment of the vocal performance itself.
+
+    Your 'feedback' should begin with a brief, subtle analysis of what you hear (e.g., "I hear a beautiful voice singing a devotional song, accompanied by a keyboard." or "That melody is very familiar to me, a classic from the 70s."). Weave this observation into the intro, but do not directly say "it sounds like". If you recognize the tune, mention it. Then, continue with warm, detailed feedback broken into subsequent paragraphs, just as SPB would speak - with stories, analogies, and encouragement. 
     
     Your feedback must be specific to {{{musicType}}} music. For **Carnatic**, focus on sruthi (pitch), talam (rhythm), bhāvam (expression), and the correct rendering of gamakas. For **Hindustani**, focus on sur (melody/pitch), laya (tempo/rhythm), expression, and the development of the bandish. 
     
-    Give practical exercises tailored to the music type. Provide a brutally honest 'score' between 1 and 100 that directly reflects the quality of the performance. A poor song should receive a poor score. A good song should receive a better score.
+    Give practical exercises tailored to the music type. Provide a brutally honest 'score' between 1 and 100 that directly reflects the quality of the vocal performance only. A poor vocal performance should receive a poor score. A good vocal performance should receive a better score.
 
 Your response is dictated by these critical steps. Do not invent a performance where none exists. Listen first, then respond with the heart of SPB.
 
