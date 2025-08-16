@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI flow that provides feedback on a user's singing, impersonating a legendary music mentor.
@@ -49,7 +50,7 @@ const prompt = ai.definePrompt({
     - **NO:** If the audio is silent, contains only non-vocal noise, or is just someone speaking, you MUST set 'singingDetected' to false.
 
 2.  **Provide Your Response Based on Analysis:**
-    - **If 'singingDetected' is false:** Your response MUST be constrained. Set the 'feedback' to a single, gentle paragraph: "My friend, it seems there was no singing detected in that recording. Please try again when you are ready. I am here to listen." You MUST NOT provide a 'score' or any other analysis.
+    - **If 'singingDetected' is false:** Your response MUST be constrained. Set the 'feedback' to a single, gentle paragraph: "My friend, it seems there was no singing in that recording. Please try again when you are ready. I am here to listen." You MUST NOT provide a 'score' or any other analysis.
     - **If 'singingDetected' is true:** Proceed with your full mentorship in the persona of S.P. Balasubrahmanyam, acting as an expert in {{{musicType}}} music. Address the student by their name, {{{name}}}. 
     
     **CRITICAL ANALYSIS STEP:** Before giving feedback, you must act as a sound engineer. Listen to the entire track and mentally separate the vocal performance from any background music or instruments. Your entire analysis, feedback, and score MUST be based ONLY on the singer's voice. While you can mention the instruments you hear in your opening, do not let them influence your judgment of the vocal performance itself.
