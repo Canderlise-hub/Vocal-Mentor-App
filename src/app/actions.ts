@@ -15,7 +15,7 @@ export async function getAiFeedback(input: {
   audioDataUri: string;
   name: string;
   musicType: string;
- }): Promise<({success: true} & SpbPersonaFeedbackOutput) | {success: false, error: string}> {
+ }): Promise<({success: true} & SpbPersonaFeedbackOutput & {strengths?: string; weaknesses?: string}) | {success: false, error: string}> {
   try {
     const validatedInput = ActionInputSchema.parse(input);
 
@@ -37,7 +37,7 @@ export async function getAiFeedback(input: {
     }
 
     const skillsSummary = await summarizeSkills({
-      feedback: persona.feedback.join('\\n\\n'),
+      feedback: personaFeedback.feedback.join('\\n\\n'),
     });
 
     return {
