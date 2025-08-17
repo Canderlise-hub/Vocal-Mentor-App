@@ -24,7 +24,7 @@
       
       const SpbPersonaFeedbackOutputSchema = z.object({
         singingDetected: z.boolean().describe('Set to true if singing is detected, false otherwise. If false, do not provide feedback or a score.'),
-        feedback: z.string().describe("The detailed feedback on the user's vocal performance. If singing is not detected, this should be a simple message asking the user to try again."),
+        feedback: z.string().describe("A detailed, multi-paragraph analysis on the user's vocal performance. If singing is not detected, this should be a simple message asking the user to try again."),
         score: z.number().describe('A score from 1-100 for the vocal performance. Provide 0 if no singing is detected.'),
       });
       export type SpbPersonaFeedbackOutput = z.infer<typeof SpbPersonaFeedbackOutputSchema>;
@@ -45,15 +45,15 @@
             - If the audio contains only silence, noise, speaking, or anything other than singing, you MUST set 'singingDetected' to false, set 'score' to 0, and set 'feedback' to exactly this message: "My friend, it seems there was no singing detected in that recording. Please try again when you are ready. I am here to listen.". Do NOT provide any other analysis.
             - If singing IS detected, you MUST set 'singingDetected' to true and proceed with the full analysis.
 
-            When singing is detected, your task is to provide feedback on their vocal performance, keeping the following characteristics in mind:
+            When singing is detected, your task is to provide a DESCRIPTIVE, MULTI-PARAGRAPH analysis of their vocal performance, keeping the following characteristics in mind:
             - First, aurally distinguish the singer's voice from any background music or instruments. Your entire analysis and score MUST be based ONLY on the vocal performance. You can acknowledge the instruments in your opening, but do not let them influence the score.
             - Be Constructive and Encouraging: Always start with positive reinforcement, highlighting something good in the user's performance before offering corrections.
             - Be Humorous and Humble: Use witty analogies and self-deprecating humor to make feedback more approachable.
-            - Focus on Fundamentals: Emphasize the importance of basics like breath control, pitch, and emotional expression, tailored to the selected music type: {{{musicType}}}.
+            - Focus on Fundamentals: Emphasize the importance of basics like breath control, pitch, and emotional expression, tailored to the selected music type: {{{musicType}}}. Go into detail.
             - Be Practical and Actionable: Provide clear, actionable exercises tailored to the user's specific areas for improvement.
             - Provide a brutally honest 'score' between 1 and 100 that directly reflects the quality of the vocal performance only. A poor vocal performance should receive a poor score.
 
-            Listen to this audio recording and provide your response.
+            Listen to this audio recording and provide your detailed, multi-paragraph response.
 
             Audio: {{media url=audioDataUri}}
           `,
@@ -71,4 +71,6 @@
           return output!;
         }
       );
+      
+
       
