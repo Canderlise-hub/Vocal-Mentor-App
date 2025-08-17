@@ -37,12 +37,12 @@ export async function getAiFeedback(input: {
     }
 
     const skillsSummary = await summarizeSkills({
-      feedback: personaFeedback.feedback.join('\\n\\n'),
+      feedback: personaFeedback.feedback,
     });
 
     return {
       success: true,
-      singingDetected: true,
+      singingDetected: personaFeedback.singingDetected,
       feedback: personaFeedback.feedback,
       score: personaFeedback.score,
       strengths: skillsSummary.strengths,
