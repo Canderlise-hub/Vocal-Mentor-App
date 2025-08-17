@@ -23,8 +23,8 @@ export default function LandingPage() {
     },
   ];
 
-  const lightColors = ["hsl(220, 90%, 60%)", "hsl(260, 90%, 65%)", "hsl(220, 10%, 90%)"];
-  const darkColors = ["hsl(220, 90%, 55%)", "hsl(260, 90%, 60%)", "hsl(220, 20%, 15%)"];
+  const lightColors = ["hsl(220, 85%, 55%)", "hsl(260, 85%, 60%)", "hsl(220, 10%, 90%)"];
+  const darkColors = ["hsl(230, 80%, 55%)", "hsl(260, 80%, 60%)", "hsl(220, 20%, 15%)"];
 
   return (
     <WavyBackground 
@@ -56,7 +56,7 @@ export default function LandingPage() {
             
             <TypewriterEffect words={words} className="text-6xl md:text-8xl font-extrabold font-headline leading-tight tracking-tighter" />
 
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
+            <p className="text-lg md:text-xl text-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
               Drop a track or record on the spot. Get instant, expert AI feedback. Level up your vocals, no cap.
             </p>
             <div className="animate-fade-in-up animation-delay-600">
