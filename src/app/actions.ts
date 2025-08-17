@@ -25,10 +25,6 @@ export async function getAiFeedback(input: {
       musicType: validatedInput.musicType,
     });
 
-    if (!personaFeedback.feedback) {
-      throw new Error('Failed to get feedback from persona.');
-    }
-
     if (!personaFeedback.singingDetected) {
       return {
         success: true,
@@ -36,6 +32,10 @@ export async function getAiFeedback(input: {
       };
     }
 
+    if (!personaFeedback.feedback) {
+      throw new Error('Failed to get feedback from persona.');
+    }
+    
     const skillsSummary = await summarizeSkills({
       feedback: personaFeedback.feedback,
     });

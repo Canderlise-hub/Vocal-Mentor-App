@@ -59,7 +59,9 @@ function ScoreRing({ score }: { score: number }) {
 }
 
 function AssistantMessage({ message }: { message: ChatMessage }) {
-  const feedbackContent = Array.isArray(message.content) ? message.content : [message.content];
+  // Split the feedback content by newlines to render as separate paragraphs
+  const feedbackContent = Array.isArray(message.content) ? message.content[0] : message.content;
+  const feedbackParagraphs = feedbackContent.split('\n').filter(p => p.trim().length > 0);
   
   const handleExport = () => {
     const { content, score, strengths, weaknesses } = message;
@@ -70,9 +72,9 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
       exportText += `Overall Score: ${score}/100\n\n`;
     }
 
-    if (Array.isArray(content)) {
+    if (content) {
       exportText += "Mentor's Notes:\n";
-      exportText += content.join("\n\n") + "\n\n";
+      exportText += (Array.isArray(content) ? content[0] : content) + "\n\n";
     }
 
     if (strengths || weaknesses) {
@@ -106,15 +108,15 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
         
         <div className="flex justify-between items-start">
             <div className="flex flex-col md:flex-row gap-4 items-center flex-1">
-                {typeof message.score === 'number' && <ScoreRing score={message.score} />}
+                {typeof message.score === 'number' && message.singingDetected && <ScoreRing score={message.score} />}
                 <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none w-full">
-                  {(typeof message.score === 'number') && <p className="text-lg font-bold text-primary">Mentor's Notes</p>}
-                  {feedbackContent.map((paragraph, index) => (
+                  {(typeof message.score === 'number' && message.singingDetected) && <p className="text-lg font-bold text-primary">Mentor's Notes</p>}
+                  {feedbackParagraphs.map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
                 </div>
             </div>
-             {typeof message.score === 'number' && (
+             {typeof message.score === 'number' && message.singingDetected && (
                 <Button variant="ghost" size="icon" onClick={handleExport} className="ml-2 flex-shrink-0">
                     <Download className="h-5 w-5" />
                     <span className="sr-only">Export Feedback</span>
@@ -123,7 +125,7 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
         </div>
 
 
-        {(message.strengths || message.weaknesses) && (typeof message.score === 'number') && (
+        {(message.strengths || message.weaknesses) && (typeof message.score === 'number') && message.singingDetected && (
             <>
                 <Separator />
                 <Card className="bg-transparent border-0 shadow-none">
