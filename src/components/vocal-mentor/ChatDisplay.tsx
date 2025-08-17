@@ -2,8 +2,9 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { Loader2, Mic, Sparkles, Bot } from 'lucide-react';
+import { Loader2, Mic, Sparkles, Bot, Download } from 'lucide-react';
 import { AudioPlayer } from './AudioPlayer';
+import { Button } from '../ui/button';
 
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'loading';
@@ -58,6 +59,42 @@ function ScoreRing({ score }: { score: number }) {
 function AssistantMessage({ message }: { message: ChatMessage }) {
   const feedbackContent = Array.isArray(message.content) ? message.content : [message.content];
   
+  const handleExport = () => {
+    const { content, score, strengths, weaknesses } = message;
+    let exportText = "Vocal Mentor Feedback\n";
+    exportText += "=====================\n\n";
+
+    if (score) {
+      exportText += `Overall Score: ${score}/100\n\n`;
+    }
+
+    if (Array.isArray(content)) {
+      exportText += "Mentor's Notes:\n";
+      exportText += content.join("\n\n") + "\n\n";
+    }
+
+    if (strengths || weaknesses) {
+      exportText += "Summary:\n";
+      if (strengths) {
+        exportText += `- Strengths: ${strengths}\n`;
+      }
+      if (weaknesses) {
+        exportText += `- Areas for Improvement: ${weaknesses}\n`;
+      }
+      exportText += "\n";
+    }
+
+    const blob = new Blob([exportText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'vocal-mentor-feedback.txt';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="flex items-start gap-3 md:gap-4">
       <Avatar className="h-12 w-12 border-2 border-primary/50 shadow-lg">
@@ -65,15 +102,24 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
       </Avatar>
       <div className="flex-1 space-y-4 rounded-xl rounded-tl-none bg-secondary/50 p-4 border border-border">
         
-        <div className="flex flex-col md:flex-row gap-4 items-center">
-            {typeof message.score === 'number' && <ScoreRing score={message.score} />}
-            <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none w-full">
-              {(typeof message.score === 'number') && <p className="text-lg font-bold text-primary">Mentor's Notes</p>}
-              {feedbackContent.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+        <div className="flex justify-between items-start">
+            <div className="flex flex-col md:flex-row gap-4 items-center flex-1">
+                {typeof message.score === 'number' && <ScoreRing score={message.score} />}
+                <div className="prose prose-sm md:prose-base prose-invert text-foreground max-w-none w-full">
+                  {(typeof message.score === 'number') && <p className="text-lg font-bold text-primary">Mentor's Notes</p>}
+                  {feedbackContent.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
             </div>
+             {typeof message.score === 'number' && (
+                <Button variant="ghost" size="icon" onClick={handleExport} className="ml-2 flex-shrink-0">
+                    <Download className="h-5 w-5" />
+                    <span className="sr-only">Export Feedback</span>
+                </Button>
+            )}
         </div>
+
 
         {(message.strengths || message.weaknesses) && (typeof message.score === 'number') && (
             <>
