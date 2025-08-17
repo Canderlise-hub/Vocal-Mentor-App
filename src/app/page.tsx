@@ -2,14 +2,21 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Mic } from 'lucide-react';
+import { ArrowRight, Mic, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { TypewriterEffect } from '@/components/vocal-mentor/TypewriterEffect';
 import { WavyBackground } from '@/components/vocal-mentor/WavyBackground';
 import { useTheme } from 'next-themes';
+import { useAuth } from '@/hooks/useAuth';
+import { auth } from '@/lib/firebase';
+import { signOut } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
 
 export default function LandingPage() {
   const { theme } = useTheme();
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
   const words = [
     {
       text: "Find",
@@ -26,6 +33,11 @@ export default function LandingPage() {
   const lightColors = ["hsl(220, 85%, 55%)", "hsl(260, 85%, 60%)", "hsl(220, 10%, 90%)"];
   const darkColors = ["hsl(230, 80%, 55%)", "hsl(260, 80%, 60%)", "hsl(220, 20%, 15%)"];
 
+  const handleLogout = async () => {
+    await signOut(auth);
+    router.push('/');
+  };
+
   return (
     <WavyBackground 
       colors={theme === 'dark' ? darkColors : lightColors}
@@ -39,9 +51,29 @@ export default function LandingPage() {
               <h1 className="text-2xl font-bold font-headline text-foreground">Vocal Mentor</h1>
             </div>
             <div className="flex items-center gap-2">
-              <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity">
-                <Link href="/rules">Get Feedback</Link>
-              </Button>
+              {!loading && (
+                <>
+                  {user ? (
+                    <>
+                      <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity">
+                        <Link href="/rules">Get Feedback</Link>
+                      </Button>
+                      <Button onClick={handleLogout} variant="ghost">
+                        <LogOut className="mr-2"/> Sign Out
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button asChild variant="ghost">
+                        <Link href="/login">Login</Link>
+                      </Button>
+                      <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-opacity">
+                        <Link href="/signup">Sign Up</Link>
+                      </Button>
+                    </>
+                  )}
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -61,7 +93,7 @@ export default function LandingPage() {
             </p>
             <div className="animate-fade-in-up animation-delay-600">
               <Button size="lg" asChild className="rounded-full text-lg font-semibold shadow-lg shadow-primary/20 hover:scale-105 transition-transform duration-300 bg-primary text-primary-foreground hover:bg-primary/90">
-                <Link href="/rules">
+                <Link href={user ? "/rules" : "/login"}>
                   Start Free Session
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>

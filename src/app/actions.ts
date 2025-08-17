@@ -1,7 +1,7 @@
 
 'use server';
 
-import { spbPersonaFeedback } from '@/ai/flows/spb-persona-feedback';
+import { spbPersonaFeedback, SpbPersonaFeedbackOutput } from '@/ai/flows/spb-persona-feedback';
 import { summarizeSkills } from '@/ai/flows/skill-summarization';
 import { z } from 'zod';
 
@@ -15,7 +15,7 @@ export async function getAiFeedback(input: {
   audioDataUri: string;
   name: string;
   musicType: string;
- }) {
+ }): Promise<({success: true} & SpbPersonaFeedbackOutput) | {success: false, error: string}> {
   try {
     const validatedInput = ActionInputSchema.parse(input);
 
@@ -32,13 +32,12 @@ export async function getAiFeedback(input: {
     if (!personaFeedback.singingDetected) {
       return {
         success: true,
-        feedback: personaFeedback.feedback,
-        singingDetected: personaFeedback.singingDetected,
+        ...personaFeedback
       };
     }
 
     const skillsSummary = await summarizeSkills({
-      feedback: personaFeedback.feedback.join('\\n\\n'),
+      feedback: persona.feedback.join('\\n\\n'),
     });
 
     return {

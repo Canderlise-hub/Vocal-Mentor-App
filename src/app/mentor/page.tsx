@@ -8,6 +8,11 @@ import { AudioInput } from '@/components/vocal-mentor/AudioInput';
 import { getAiFeedback } from '@/app/actions';
 import { useToast } from '@/components/ui/toast';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/hooks/useAuth';
+import { Button } from '@/components/ui/button';
+import { signOut } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+import { Loader2, LogOut } from 'lucide-react';
 
 export default function MentorPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -17,20 +22,31 @@ export default function MentorPage() {
 
   const { toast } = useToast();
   const router = useRouter();
+  const { user, loading: authLoading } = useAuth();
 
   useEffect(() => {
+    if (authLoading) return;
+    if (!user) {
+      router.push('/login');
+      return;
+    }
+
     try {
       const storedDetails = localStorage.getItem('vocalMentorUserDetails');
       if (storedDetails) {
         const parsedDetails = JSON.parse(storedDetails);
-        setUserDetails(parsedDetails);
+         // Use display name from auth, but music type from localStorage
+        const finalDetails = {
+          name: user.displayName || parsedDetails.name,
+          musicType: parsedDetails.musicType,
+        };
+        setUserDetails(finalDetails);
         setMessages([
           {
             role: 'assistant',
-            content: [`Welcome, ${parsedDetails.name}! I’m excited to hear your ${parsedDetails.musicType}. Whenever you’re ready, record a raga or any song of your choice — and I’ll be listening closely to give you thoughtful feedback.`],
+            content: [`Welcome, ${finalDetails.name}! I’m excited to hear your ${finalDetails.musicType}. Whenever you’re ready, record a raga or any song of your choice — and I’ll be listening closely to give you thoughtful feedback.`],
           },
         ]);
-        // Do not clear details, keep them for the session
       } else {
         router.push('/start');
       }
@@ -38,7 +54,7 @@ export default function MentorPage() {
         console.error("Failed to parse user details from localStorage", error);
         router.push('/start');
     }
-  }, [router]);
+  }, [router, user, authLoading]);
 
   useEffect(() => {
     if (error) {
@@ -50,6 +66,12 @@ export default function MentorPage() {
       setError(null); // Reset error after showing toast
     }
   }, [error, toast]);
+  
+  const handleLogout = async () => {
+    await signOut(auth);
+    localStorage.removeItem('vocalMentorUserDetails');
+    router.push('/');
+  };
 
   const handleAudioSubmit = async (audioDataUri: string) => {
     if (!userDetails) {
@@ -75,6 +97,7 @@ export default function MentorPage() {
           score: result.score,
           strengths: result.strengths,
           weaknesses: result.weaknesses,
+          singingDetected: result.singingDetected,
         };
         return [...newMessages, assistantMessage];
       } else {
@@ -86,9 +109,12 @@ export default function MentorPage() {
     setIsLoading(false);
   };
 
-  if (!userDetails) {
-    // Render a loading state or null while redirecting
-    return null;
+  if (authLoading || !userDetails) {
+    return (
+       <div className="flex h-screen w-full items-center justify-center bg-background">
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
+       </div>
+    );
   }
 
   return (
@@ -96,7 +122,11 @@ export default function MentorPage() {
        <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem]">
         <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_500px_at_50%_200px,#a93c8d33,transparent)]"></div>
       </div>
-      <Header />
+      <Header>
+        <Button onClick={handleLogout} variant="ghost">
+            <LogOut className="mr-2"/> Sign Out
+        </Button>
+      </Header>
       <main className="flex-1 flex flex-col min-h-0">
           <ChatDisplay messages={messages} />
           <div className="sticky bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent">

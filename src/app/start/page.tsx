@@ -26,6 +26,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mic } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useAuth } from "@/hooks/useAuth";
+import { useEffect } from "react";
+import { Loader2 } from 'lucide-react';
+
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -38,6 +42,8 @@ const formSchema = z.object({
 
 export default function StartPage() {
   const router = useRouter();
+  const { user, loading: authLoading } = useAuth();
+  
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -45,9 +51,24 @@ export default function StartPage() {
     },
   });
 
+  useEffect(() => {
+    if (user) {
+      form.setValue('name', user.displayName || '');
+    }
+  }, [user, form]);
+
+
   function onSubmit(values: z.infer<typeof formSchema>) {
     localStorage.setItem("vocalMentorUserDetails", JSON.stringify(values));
     router.push("/mentor");
+  }
+
+  if (authLoading) {
+    return (
+       <div className="flex h-screen w-full items-center justify-center bg-background">
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
+       </div>
+    );
   }
 
   return (
@@ -61,7 +82,7 @@ export default function StartPage() {
             <Mic className="h-10 w-10 text-primary group-hover:scale-110 transition-transform" />
             <h1 className="text-4xl font-bold font-headline">Vocal Mentor</h1>
         </Link>
-        <p className="text-muted-foreground">First, a few details to personalize your session.</p>
+        <p className="text-muted-foreground">Finally, a few details to personalize your session.</p>
       </div>
 
       <Card className="w-full max-w-md shadow-2xl shadow-primary/10 bg-card/95">
@@ -78,8 +99,11 @@ export default function StartPage() {
                   <FormItem>
                     <FormLabel>Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. S. Janaki" {...field} />
+                      <Input placeholder="e.g. S. Janaki" {...field} disabled />
                     </FormControl>
+                    <FormDescription>
+                      This is your display name from your profile.
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
