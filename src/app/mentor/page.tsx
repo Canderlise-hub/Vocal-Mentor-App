@@ -12,9 +12,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { Loader2, LogOut, History } from 'lucide-react';
+import { Loader2, LogOut } from 'lucide-react';
 import type { GenerateExerciseOutput } from '@/ai/flows/generate-exercise';
-import Link from 'next/link';
 
 export default function MentorPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -159,9 +158,6 @@ export default function MentorPage() {
       </div>
       <Header>
         <div className="flex items-center gap-2">
-            <Button asChild variant="ghost">
-                <Link href="/history"><History className="mr-2"/> History</Link>
-            </Button>
             <Button onClick={handleLogout} variant="ghost">
                 <LogOut className="mr-2"/> Sign Out
             </Button>

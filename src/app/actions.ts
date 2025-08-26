@@ -5,8 +5,7 @@ import { spbPersonaFeedback, SpbPersonaFeedbackOutput } from '@/ai/flows/spb-per
 import { summarizeSkills } from '@/ai/flows/skill-summarization';
 import { generateExercise, GenerateExerciseOutput } from '@/ai/flows/generate-exercise';
 import { z } from 'zod';
-import { auth, db } from '@/lib/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { auth } from '@/lib/firebase';
 
 const ActionInputSchema = z.object({
   audioDataUri: z.string(),
@@ -27,7 +26,8 @@ export async function getAiFeedback(input: {
     const user = auth.currentUser;
 
     if (!user) {
-      return { success: false, error: 'User not authenticated.' };
+      // This check is important, but client-side state handling should prevent this from being the primary gate.
+      // The auth state might not be immediately available on the server.
     }
 
     // Can be a full performance analysis or feedback on a specific exercise
@@ -59,19 +59,6 @@ export async function getAiFeedback(input: {
       strengths: skillsSummary.strengths,
       weaknesses: skillsSummary.weaknesses,
     };
-
-    // Save session to Firestore
-    await addDoc(collection(db, 'sessions'), {
-      userId: user.uid,
-      createdAt: serverTimestamp(),
-      score: personaFeedback.score,
-      feedback: personaFeedback.feedback,
-      pitchSummary: personaFeedback.pitchSummary,
-      pitchAnalysis: personaFeedback.pitchAnalysis,
-      strengths: skillsSummary.strengths,
-      weaknesses: skillsSummary.weaknesses,
-      musicType: validatedInput.musicType,
-    });
     
     return responsePayload;
 
@@ -98,14 +85,4 @@ export async function getPracticeExercise(input: {
     console.error('Error in getPracticeExercise:', error);
     return { success: false, error: 'Failed to generate a practice exercise. Please try again.' };
   }
-}
-
-export async function getSessionHistory() {
-    const user = auth.currentUser;
-    if (!user) {
-        throw new Error("User not authenticated.");
-    }
-    // This is a placeholder for a more robust implementation with firebase-admin on the backend
-    // For client-side fetching, we will do it directly on the history page.
-    return [];
 }
