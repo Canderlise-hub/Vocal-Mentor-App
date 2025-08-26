@@ -160,9 +160,6 @@ export default function MentorPage() {
       </div>
       <Header>
         <div className="flex items-center gap-2">
-            <Button asChild variant="ghost">
-              <Link href="/history"><History className="mr-2"/> History</Link>
-            </Button>
             <Button onClick={handleLogout} variant="ghost">
                 <LogOut className="mr-2"/> Sign Out
             </Button>
