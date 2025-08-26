@@ -106,7 +106,33 @@ function AssistantMessage({ message, onStartPractice }: { message: ChatMessage, 
   const feedbackParagraphs = feedbackContent.split('\n').filter(p => p.trim().length > 0);
   
   const handleExport = () => {
-    // ... (export logic remains the same)
+    const date = new Date().toISOString().split('T')[0];
+    const filename = `vocal-mentor-feedback-${date}.txt`;
+
+    let content = `Vocal Mentor Feedback (${date})\n\n`;
+    content += `SCORE: ${message.score || 'N/A'}\n`;
+    content += `==================================\n\n`;
+    content += `MENTOR'S NOTES:\n${feedbackParagraphs.join('\n\n')}\n\n`;
+    content += `==================================\n\n`;
+    if (message.pitchSummary) {
+      content += `PITCH SUMMARY:\n${message.pitchSummary}\n\n`;
+    }
+    if (message.strengths) {
+      content += `STRENGTHS:\n${message.strengths}\n\n`;
+    }
+    if (message.weaknesses) {
+      content += `AREAS FOR IMPROVEMENT:\n${message.weaknesses}\n\n`;
+    }
+
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   };
 
   if (message.isPractice && message.exercise && message.audioDataUri) {
