@@ -6,11 +6,14 @@ import { summarizeSkills } from '@/ai/flows/skill-summarization';
 import { generateExercise, GenerateExerciseOutput } from '@/ai/flows/generate-exercise';
 import { z } from 'zod';
 import { auth } from '@/lib/firebase';
+import { db } from '@/lib/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 const ActionInputSchema = z.object({
   audioDataUri: z.string(),
   name: z.string(),
   musicType: z.string(),
+  isPracticeAttempt: z.boolean(),
 });
 
 type FeedbackResponse = ({success: true} & SpbPersonaFeedbackOutput & {strengths?: string; weaknesses?: string}) | {success: false, error: string};
@@ -20,15 +23,11 @@ export async function getAiFeedback(input: {
   audioDataUri: string;
   name: string;
   musicType: string;
+  isPracticeAttempt: boolean;
  }): Promise<FeedbackResponse> {
   try {
     const validatedInput = ActionInputSchema.parse(input);
     const user = auth.currentUser;
-
-    if (!user) {
-      // This check is important, but client-side state handling should prevent this from being the primary gate.
-      // The auth state might not be immediately available on the server.
-    }
 
     // Can be a full performance analysis or feedback on a specific exercise
     const personaFeedback = await spbPersonaFeedback({
@@ -48,19 +47,39 @@ export async function getAiFeedback(input: {
       throw new Error('Failed to get feedback from persona.');
     }
     
-    // Only summarize skills for a full performance, not an exercise attempt
-    const skillsSummary = await summarizeSkills({
-      feedback: personaFeedback.feedback,
-    });
+    // Only summarize skills and offer practice for a full performance, not an exercise attempt.
+    if (!validatedInput.isPracticeAttempt) {
+        const skillsSummary = await summarizeSkills({
+            feedback: personaFeedback.feedback,
+        });
 
-    const responsePayload = {
-      success: true,
-      ...personaFeedback,
-      strengths: skillsSummary.strengths,
-      weaknesses: skillsSummary.weaknesses,
+        const responsePayload = {
+            success: true,
+            ...personaFeedback,
+            strengths: skillsSummary.strengths,
+            weaknesses: skillsSummary.weaknesses,
+        };
+
+        if (user && responsePayload.score > 0) {
+            await addDoc(collection(db, 'sessions'), {
+                userId: user.uid,
+                createdAt: serverTimestamp(),
+                score: responsePayload.score,
+                strengths: responsePayload.strengths || '',
+                weaknesses: responsePayload.weaknesses || '',
+                musicType: validatedInput.musicType
+            });
+        }
+        
+        return responsePayload;
+    }
+
+    // For practice attempts, just return the direct feedback without the summary.
+    return {
+        success: true,
+        ...personaFeedback
     };
-    
-    return responsePayload;
+
 
   } catch (error) {
     console.error('Error in getAiFeedback:', error);

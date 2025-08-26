@@ -12,8 +12,9 @@ import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { Loader2, LogOut } from 'lucide-react';
+import { Loader2, LogOut, History } from 'lucide-react';
 import type { GenerateExerciseOutput } from '@/ai/flows/generate-exercise';
+import Link from 'next/link';
 
 export default function MentorPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -89,7 +90,8 @@ export default function MentorPage() {
     // In a more advanced version, we could have a separate flow for analyzing exercise attempts.
     const result = await getAiFeedback({ 
         audioDataUri,
-        ...userDetails
+        ...userDetails,
+        isPracticeAttempt: isPracticeMode, // Let the backend know if this is a practice attempt
     });
     
     setMessages((prev) => {
@@ -114,7 +116,7 @@ export default function MentorPage() {
     });
 
     setIsLoading(false);
-    setIsPracticeMode(false); // Exit practice mode after submission
+    setIsPracticeMode(false); // Always exit practice mode after any submission
   };
 
   const onStartPractice = async (weaknesses: string, musicType: string) => {
@@ -127,7 +129,7 @@ export default function MentorPage() {
     
     if (result.success) {
       setCurrentPractice(result);
-      setIsPracticeMode(true);
+      setIsPracticeMode(true); // Enter practice mode
       const exerciseMessage: ChatMessage = {
         role: 'assistant',
         isPractice: true,
@@ -158,6 +160,9 @@ export default function MentorPage() {
       </div>
       <Header>
         <div className="flex items-center gap-2">
+            <Button asChild variant="ghost">
+              <Link href="/history"><History className="mr-2"/> History</Link>
+            </Button>
             <Button onClick={handleLogout} variant="ghost">
                 <LogOut className="mr-2"/> Sign Out
             </Button>
