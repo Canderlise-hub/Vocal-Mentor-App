@@ -98,6 +98,8 @@ export default function MentorPage() {
           strengths: result.strengths,
           weaknesses: result.weaknesses,
           singingDetected: result.singingDetected,
+          pitchSummary: result.pitchSummary,
+          pitchAnalysis: result.pitchAnalysis,
         };
         return [...newMessages, assistantMessage];
       } else {

@@ -3,17 +3,20 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { Loader2, Mic, Sparkles, Bot, Download } from 'lucide-react';
+import { Loader2, Mic, Sparkles, Bot, Download, BarChart2 } from 'lucide-react';
 import { AudioPlayer } from './AudioPlayer';
 import { Button } from '../ui/button';
+import { PitchChart, type PitchData } from './PitchChart';
 
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'loading';
-  content: string | string[]; // for user: audio data URI, for assistant: feedback text
+  content: string | string[];
   score?: number;
   strengths?: string;
   weaknesses?: string;
   singingDetected?: boolean;
+  pitchSummary?: string;
+  pitchAnalysis?: PitchData[];
 }
 
 interface ChatDisplayProps {
@@ -59,17 +62,20 @@ function ScoreRing({ score }: { score: number }) {
 }
 
 function AssistantMessage({ message }: { message: ChatMessage }) {
-  // Split the feedback content by newlines to render as separate paragraphs
   const feedbackContent = Array.isArray(message.content) ? message.content[0] : message.content;
   const feedbackParagraphs = feedbackContent.split('\n').filter(p => p.trim().length > 0);
   
   const handleExport = () => {
-    const { content, score, strengths, weaknesses } = message;
+    const { content, score, strengths, weaknesses, pitchSummary } = message;
     let exportText = "Vocal Mentor Feedback\n";
     exportText += "=====================\n\n";
 
     if (score) {
       exportText += `Overall Score: ${score}/100\n\n`;
+    }
+
+    if (pitchSummary) {
+        exportText += "Pitch Summary:\n" + pitchSummary + "\n\n";
     }
 
     if (content) {
@@ -123,6 +129,26 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
                 </Button>
             )}
         </div>
+        
+        {message.pitchAnalysis && message.pitchAnalysis.length > 0 && (
+          <>
+            <Separator />
+            <Card className="bg-transparent border-0 shadow-none">
+              <CardHeader className="p-0 pb-3">
+                  <CardTitle className="text-base flex items-center gap-2 text-primary">
+                  <BarChart2 className="h-5 w-5" />
+                  Pitch Analysis
+                  </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 p-0">
+                  {message.pitchSummary && <p className="text-muted-foreground text-sm">{message.pitchSummary}</p>}
+                  <div className="h-48 w-full">
+                     <PitchChart data={message.pitchAnalysis} />
+                  </div>
+              </CardContent>
+            </Card>
+          </>
+        )}
 
 
         {(message.strengths || message.weaknesses) && (typeof message.score === 'number') && message.singingDetected && (

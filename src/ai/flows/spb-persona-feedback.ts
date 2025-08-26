@@ -26,6 +26,12 @@
         singingDetected: z.boolean().describe('Set to true if singing is detected, false otherwise. If false, do not provide feedback or a score.'),
         feedback: z.string().describe("A detailed, multi-paragraph analysis on the user's vocal performance. If singing is not detected, this should be a simple message asking the user to try again."),
         score: z.number().describe('A score from 1-100 for the vocal performance. Provide 0 if no singing is detected.'),
+        pitchSummary: z.string().describe("A brief, one-sentence summary of the user's pitch accuracy.").optional(),
+        pitchAnalysis: z.array(z.object({
+          time: z.number().describe("The timestamp in seconds."),
+          userPitch: z.number().describe("The pitch of the user's note in Hz. Use 0 if no note is detected."),
+          referencePitch: z.number().describe("The pitch of the correct reference note in Hz."),
+        })).describe("An array of pitch data points for visualization.").optional(),
       });
       export type SpbPersonaFeedbackOutput = z.infer<typeof SpbPersonaFeedbackOutputSchema>;
       
@@ -44,10 +50,12 @@
             Your analysis MUST be guided by the user's selected music type: {{{musicType}}}.
 
             Your FIRST and MOST IMPORTANT task is to determine if there is a vocal singing performance in the audio.
-            - If the audio contains only silence, noise, speaking, or anything other than singing, you MUST set 'singingDetected' to false, set 'score' to 0, and set 'feedback' to exactly this message: "My friend, it seems there was no singing detected in that recording. Please try again when you are ready. I am here to listen.". Do NOT provide any other analysis.
+            - If the audio contains only silence, noise, speaking, or anything other than singing, you MUST set 'singingDetected' to false, set 'score' to 0, and set 'feedback' to exactly this message: "My friend, it seems there was no singing detected in that recording. Please try again when you are ready. I am here to listen.". Do NOT provide any other analysis or pitch data.
             - If singing IS detected, you MUST set 'singingDetected' to true and proceed with the full analysis based on the expert guide below.
 
-            When singing is detected, your task is to provide a DESCRIPTIVE, MULTI-PARAGRAPH analysis of their vocal performance. You MUST use the provided Indian Classical Music AI Training Guide to deliver a picture-perfect, accurate analysis. Your feedback must be specific to the user's selected music tradition.
+            When singing is detected, perform two tasks:
+            1.  **Vocal Analysis:** Provide a DESCRIPTIVE, MULTI-PARAGRAPH analysis of their vocal performance. You MUST use the provided Indian Classical Music AI Training Guide to deliver a picture-perfect, accurate analysis. Your feedback must be specific to the user's selected music tradition.
+            2.  **Pitch Visualization Data:** Analyze the pitch of the user's singing over time compared to a reference pitch. Generate an array of data points for the 'pitchAnalysis' field. Each point should represent a slice of time and include the user's pitch and the reference pitch in Hz. The reference pitch should be the nearest correct note in the raga's scale. Generate at least 15-20 data points to create a meaningful chart. Also, provide a one-sentence 'pitchSummary'.
 
             Listen to this audio recording and provide your detailed, multi-paragraph response.
 

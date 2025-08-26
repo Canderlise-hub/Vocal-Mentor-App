@@ -47,6 +47,8 @@ export async function getAiFeedback(input: {
       score: personaFeedback.score,
       strengths: skillsSummary.strengths,
       weaknesses: skillsSummary.weaknesses,
+      pitchSummary: personaFeedback.pitchSummary,
+      pitchAnalysis: personaFeedback.pitchAnalysis,
     };
   } catch (error) {
     console.error('Error in getAiFeedback:', error);
