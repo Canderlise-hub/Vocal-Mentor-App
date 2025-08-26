@@ -5,13 +5,13 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  "projectId": "vocal-mentor-login",
-  "appId": "1:748580296748:web:8cf23675e5d0591742d989",
-  "storageBucket": "vocal-mentor-login.firebasestorage.app",
-  "apiKey": "AIzaSyDAzZ8-zw3TRc-kluP0GksRdpxh3csFZZA",
-  "authDomain": "vocal-mentor-login.firebaseapp.com",
+  "projectId": "vocal-mentor-trials",
+  "appId": "1:116841079133:web:de852ed490a4ac3fe448b4",
+  "storageBucket": "vocal-mentor-trials.firebasestorage.app",
+  "apiKey": "AIzaSyD37gsHKtcXGegP8cEmD-tQZxKzrTuyPdo",
+  "authDomain": "vocal-mentor-trials.firebaseapp.com",
   "measurementId": "",
-  "messagingSenderId": "748580296748"
+  "messagingSenderId": "116841079133"
 };
 
 // Initialize Firebase
