@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { Header } from '@/components/vocal-mentor/Header';
 import { ChatDisplay, type ChatMessage } from '@/components/vocal-mentor/ChatDisplay';
 import { AudioInput } from '@/components/vocal-mentor/AudioInput';
-import { getAiFeedback } from '@/app/actions';
+import { getAiFeedback, getPracticeExercise } from '@/app/actions';
 import { useToast } from '@/components/ui/toast';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
@@ -13,12 +13,15 @@ import { Button } from '@/components/ui/button';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { Loader2, LogOut } from 'lucide-react';
+import type { GenerateExerciseOutput } from '@/ai/flows/generate-exercise';
 
 export default function MentorPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [userDetails, setUserDetails] = useState<{name: string, musicType: string} | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [currentPractice, setCurrentPractice] = useState<GenerateExerciseOutput | null>(null);
+  const [isPracticeMode, setIsPracticeMode] = useState(false);
 
   const { toast } = useToast();
   const router = useRouter();
@@ -35,7 +38,6 @@ export default function MentorPage() {
       const storedDetails = localStorage.getItem('vocalMentorUserDetails');
       if (storedDetails) {
         const parsedDetails = JSON.parse(storedDetails);
-         // Use display name from auth, but music type from localStorage
         const finalDetails = {
           name: user.displayName || parsedDetails.name,
           musicType: parsedDetails.musicType,
@@ -44,7 +46,7 @@ export default function MentorPage() {
         setMessages([
           {
             role: 'assistant',
-            content: [`Welcome, ${finalDetails.name}! I’m excited to hear your ${finalDetails.musicType}. Whenever you’re ready, record a raga or any song of your choice — and I’ll be listening closely to give you thoughtful feedback.`],
+            content: [`Welcome, ${finalDetails.name}! I’m excited to hear your ${finalDetails.musicType} singing. Whenever you’re ready, record a raga or any song of your choice — and I’ll be listening closely to give you thoughtful feedback.`],
           },
         ]);
       } else {
@@ -83,13 +85,15 @@ export default function MentorPage() {
     const userMessage: ChatMessage = { role: 'user', content: audioDataUri };
     setMessages((prev) => [...prev, userMessage, { role: 'loading', content: '...' }]);
 
+    // For now, all audio submissions go to the main feedback flow.
+    // In a more advanced version, we could have a separate flow for analyzing exercise attempts.
     const result = await getAiFeedback({ 
         audioDataUri,
         ...userDetails
     });
     
     setMessages((prev) => {
-      let newMessages = prev.filter(msg => msg.role !== 'loading'); // remove loading message
+      const newMessages = prev.filter(msg => msg.role !== 'loading'); // remove loading message
       if (result.success && result.feedback) {
         const assistantMessage: ChatMessage = {
           role: 'assistant',
@@ -100,6 +104,7 @@ export default function MentorPage() {
           singingDetected: result.singingDetected,
           pitchSummary: result.pitchSummary,
           pitchAnalysis: result.pitchAnalysis,
+          musicType: userDetails.musicType, // Pass music type for practice button
         };
         return [...newMessages, assistantMessage];
       } else {
@@ -109,7 +114,34 @@ export default function MentorPage() {
     });
 
     setIsLoading(false);
+    setIsPracticeMode(false); // Exit practice mode after submission
   };
+
+  const onStartPractice = async (weaknesses: string, musicType: string) => {
+    setIsLoading(true);
+     setMessages((prev) => [...prev, { role: 'loading', content: 'Generating exercise...' }]);
+
+    const result = await getPracticeExercise({ weaknesses, musicType });
+
+     setMessages((prev) => prev.filter(msg => msg.role !== 'loading'));
+    
+    if (result.success) {
+      setCurrentPractice(result);
+      setIsPracticeMode(true);
+      const exerciseMessage: ChatMessage = {
+        role: 'assistant',
+        isPractice: true,
+        content: result.exercise.mentorIntro,
+        exercise: result.exercise,
+        audioDataUri: result.audioDataUri,
+      }
+      setMessages((prev) => [...prev, exerciseMessage]);
+
+    } else {
+      setError(result.error || 'Could not generate an exercise.');
+    }
+    setIsLoading(false);
+  }
 
   if (authLoading || !userDetails) {
     return (
@@ -130,10 +162,10 @@ export default function MentorPage() {
         </Button>
       </Header>
       <main className="flex-1 flex flex-col min-h-0">
-          <ChatDisplay messages={messages} />
+          <ChatDisplay messages={messages} onStartPractice={onStartPractice} />
           <div className="sticky bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent">
              <div className="max-w-3xl mx-auto px-4 pb-4">
-                <AudioInput isLoading={isLoading} onAudioSubmit={handleAudioSubmit} />
+                <AudioInput isLoading={isLoading} onAudioSubmit={handleAudioSubmit} isPracticeMode={isPracticeMode} />
              </div>
           </div>
       </main>

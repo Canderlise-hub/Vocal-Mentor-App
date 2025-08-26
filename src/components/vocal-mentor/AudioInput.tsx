@@ -10,9 +10,10 @@ import { Card } from '../ui/card';
 interface AudioInputProps {
   isLoading: boolean;
   onAudioSubmit: (audioDataUri: string) => Promise<void>;
+  isPracticeMode?: boolean;
 }
 
-export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
+export function AudioInput({ isLoading, onAudioSubmit, isPracticeMode = false }: AudioInputProps) {
   const [isRecording, setIsRecording] = useState(false);
   const [audioURL, setAudioURL] = useState<string | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -91,6 +92,10 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
     }
   };
 
+  const placeholderText = isPracticeMode
+    ? "Record your attempt at the exercise."
+    : "Record a song or upload a file.";
+
   return (
     <Card className="p-3 rounded-2xl border-border bg-secondary/80 backdrop-blur-sm shadow-2xl shadow-primary/10">
       <div className="flex items-center gap-2">
@@ -107,15 +112,19 @@ export function AudioInput({ isLoading, onAudioSubmit }: AudioInputProps) {
         ) : (
           <>
             <Button onClick={handleStartRecording} disabled={isLoading} variant="ghost" className="flex-1">
-              <Mic className="mr-2" /> Record
+              <Mic className="mr-2" /> {isPracticeMode ? 'Record Your Turn' : 'Record'}
             </Button>
-            <div className="text-sm text-muted-foreground">or</div>
-            <Button asChild variant="ghost" className="flex-1" disabled={isLoading}>
-              <label htmlFor="audio-upload" className="cursor-pointer flex items-center">
-                <Upload className="mr-2" /> Upload
-              </label>
-            </Button>
-            <input id="audio-upload" type="file" accept="audio/*" onChange={handleFileUpload} className="hidden" />
+            {!isPracticeMode && (
+              <>
+                <div className="text-sm text-muted-foreground">or</div>
+                <Button asChild variant="ghost" className="flex-1" disabled={isLoading}>
+                  <label htmlFor="audio-upload" className="cursor-pointer flex items-center">
+                    <Upload className="mr-2" /> Upload
+                  </label>
+                </Button>
+                <input id="audio-upload" type="file" accept="audio/*" onChange={handleFileUpload} className="hidden" />
+              </>
+            )}
           </>
         )}
         
