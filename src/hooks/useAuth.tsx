@@ -32,7 +32,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (loading) return;
 
     const isAuthPage = pathname === '/login' || pathname === '/signup';
-    const isProtectedRoute = ['/rules', '/start', '/mentor'].includes(pathname);
+    const isProtectedRoute = ['/rules', '/start', '/mentor', '/history'].includes(pathname);
 
     if (!user && isProtectedRoute) {
       router.push('/login');
